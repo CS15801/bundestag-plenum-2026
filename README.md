@@ -13,7 +13,6 @@ Download [`ausgabe/dashboard.html`](ausgabe/dashboard.html) and double-click it.
 ## What it answers
 
 - **Topics:** which of 21 topics each parliamentary group focuses on, month by month, and which words set the groups apart
-- **AI in parliament:** in which context each group talks about artificial intelligence, from competition to surveillance
 - **Votes:** how the groups voted, who broke ranks, and which groups end up on the same side
 - **Heckling:** who interrupts, applauds or laughs at whom, with the wording
 - **Search:** full text across all speeches, with inflected forms and synonyms, compared by group and month
@@ -32,7 +31,6 @@ XML minutes → parse → topics, reactions, votes → SQLite + one HTML file
 | `bundestag/zurufe.py` | splits stenographers' notes into applause, heckles and laughter |
 | `bundestag/abstimmungen.py` | counts the roll-call votes from the lists of names |
 | `bundestag/themen.py` | assigns topics from word lists, every match can be traced |
-| `bundestag/ki.py` | finds passages about AI and their context |
 | `bundestag/statistik.py` | distinctive words: log-odds with an informative Dirichlet prior (Monroe, Colaresi and Quinn 2008) |
 | `bundestag/pruefung.py` | compares the topics with a manual coding |
 | `einstellungen/` | word lists, vote titles, synonyms, all editable |
@@ -51,7 +49,6 @@ It also writes `ausgabe/protokolle.sqlite` for your own queries, for example fro
 
 - **Votes:** all 66 counts match the official results, and a test checks this. Titles, sponsors and topics were added by hand. The Bundestag often votes on a recommendation to *reject* a motion. The dashboard converts those votes, so "for" always means for the proposal.
 - **Topics:** in budget debates the ministry sets the topic. The word lists agree in 529 of 591 speeches (90%). For all other debates a manual check is still open. The random sample of 200 contributions is ready in `pruefung/handpruefung.xlsx`.
-- **AI contexts:** also based on word lists and not yet checked by hand. Small groups have few passages, so their shares vary a lot.
 - Word counts show what is talked about. They say nothing about approval or rejection.
 
 ## Data and licence

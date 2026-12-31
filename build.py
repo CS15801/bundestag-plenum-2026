@@ -42,7 +42,7 @@ def main():
     einst = ORDNER / "einstellungen"
     themen = Themen(einst / "themen.toml")
     daten, automatisch = berechne(
-        sitzungen, themen, Themen(einst / "ki_deutungen.toml"), lade_angaben(einst / "abstimmungen.toml"),
+        sitzungen, themen, lade_angaben(einst / "abstimmungen.toml"),
         lade_angaben(einst / "regierung.toml"), lade_fuellwoerter(einst / "fuellwoerter.txt"),
         tomllib.loads((einst / "synonyme.toml").read_text(encoding="utf-8"))["gruppen"])
     daten["hand"] = vergleiche(ORDNER / "pruefung" / "handpruefung.xlsx", automatisch, themen.namen)

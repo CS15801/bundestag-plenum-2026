@@ -101,7 +101,7 @@ const FR=[0,4,1,2,3],SAAL=[3,1,2,0,4,6],SITZE={0:208,4:152,1:120,2:85,3:64};    
 const WER=["Die Union","Die SPD","Die Grünen","Die Linke","Die AfD","Die Regierung"],WEM=["der Union","der SPD","den Grünen","der Linken","der AfD","der Regierung"];
 const verb=(g,einzahl,mehrzahl)=>g==2?mehrzahl:einzahl;
 const AK="#17645c",GR="#c9ccd1",MON=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],MONAT=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
-const S={thema:0,gruppe:4,matrix:1,rel:false,such:"KI, Rente, Migration",modus:"anfang",syn:true,sg:"",st:"",sort:[3,-1],pf:"",pg:"",reg:"getrennt",abst:null,vf:"",deut:-1,kg:"",zeig:30};
+const S={thema:0,gruppe:4,matrix:1,rel:false,such:"Rente, Migration, Klimaschutz",modus:"anfang",syn:true,sg:"",st:"",sort:[3,-1],pf:"",pg:"",reg:"getrennt",abst:null,vf:"",zeig:30};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f0=n=>Math.round(n).toLocaleString("de-DE"),f1=n=>n.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
 const pz=x=>f1(100*x)+" %",dat=d=>d.split("-").reverse().join("."),G=g=>D.gruppen[g];
@@ -114,7 +114,7 @@ const quelle=(t="")=>`<p class="fuss">${t?t+" ":""}Quelle: Plenarprotokolle 21/$
 const kopf=(t,u)=>`<h1>${t}</h1><p class="unter">${u}</p>`;
 const karte=(s,t,u,inhalt,q="")=>`<section class="k s${s}"><h3>${t}</h3><p class="hin">${u}</p>${inhalt}${quelle(q)}</section>`;
 const zahlen=l=>`<div class="zahlen" style="--n:${l.length}">${l.map(([v,t,z])=>`<div><span>${t}</span><b>${v}</b>${z?`<small>${z}</small>`:""}</div>`).join("")}</div>`;
-const ICON={ueberblick:'<path d="M3 3v18h18M7 15l4-4 3 3 6-7"/>',themen:'<path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/>',ki:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',fraktionen:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15a7 7 0 0 1 4 6"/>',abstimmungen:'<path d="m9 11 3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',suche:'<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/>',zurufe:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',personen:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',sitzungen:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',methode:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'};
+const ICON={ueberblick:'<path d="M3 3v18h18M7 15l4-4 3 3 6-7"/>',themen:'<path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/>',fraktionen:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15a7 7 0 0 1 4 6"/>',abstimmungen:'<path d="m9 11 3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',suche:'<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/>',zurufe:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',personen:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',sitzungen:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',methode:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'};
 
 /* ---------- Bausteine ---------- */
 function balken(z,o={}){const mx=o.max||Math.max(...z.map(x=>Math.max(x.v,x.marke||0)),1e-9);
@@ -155,7 +155,7 @@ const anriss=(t,n)=>esc(t.slice(0,n).replace(/\n/g," ").replace(/\s\S*$/,""))+" 
 
 /* ---------- Auswahl ---------- */
 function filtern(){const drin=new Uint8Array(D.b.length);B=[];D.b.forEach((b,i)=>{b.g=pg(b[2]);if(b.m>=vonM&&b.m<=bisM){B.push(b);drin[i]=1}});
- const m=s=>+D.sitzungen[s][1].slice(5,7);D.R=D.r.filter(r=>drin[r[0]]);D.K=D.ki.filter(k=>drin[k[0]]);N=D.sitzungen.filter((s,i)=>m(i)>=vonM&&m(i)<=bisM);V=D.abst.filter(a=>m(a[0])>=vonM&&m(a[0])<=bisM);
+ const m=s=>+D.sitzungen[s][1].slice(5,7);D.R=D.r.filter(r=>drin[r[0]]);N=D.sitzungen.filter((s,i)=>m(i)>=vonM&&m(i)<=bisM);V=D.abst.filter(a=>m(a[0])>=vonM&&m(a[0])<=bisM);
  document.querySelectorAll("[data-reg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.reg==S.reg))}
 const monate=()=>[...new Set(N.map(x=>+x[1].slice(5,7)))].sort((a,b)=>a-b),mn=ms=>ms.map(m=>MON[m-1]);
 const rede=b=>b[4]&1,muendlich=b=>!(b[4]&2);
@@ -202,22 +202,6 @@ A.themen=["Themen",()=>{
  (wer.length?karte(5,`${esc(pers(wer[0][0])[0])} spricht am meisten dazu`,"Wörter in Beiträgen zum Thema",rang(wer.map(([p,v])=>({n:pers(p)[0],g:pg(p),v,t:f0(v),attr:`data-person="${p}"`})),{b:210})):"")+
  `<section class="k s7"><div class="zeile"><h3>Die größten Debatten zum Thema</h3><button class="neben" data-los="themasuche">Alle Beiträge ansehen</button></div><p class="hin">Tagesordnungspunkte nach Wörtern in Beiträgen zum Thema</p><table><tbody>${top(db,8).map(([k,v])=>{const[s,o]=k.split("_").map(Number),q=D.sitzungen[s];return `<tr><td class="nw" style="color:var(--leise)">${dat(q[1])}</td><td><button class="wort" style="white-space:normal" data-top="${s}_${o}">${esc(kurz(q[5][o],120))}</button></td><td class="z">${f0(v)}</td></tr>`}).join("")}</tbody></table>${quelle()}</section>
  <section class="k s12"><details><summary>Mit diesen Begriffen wird das Thema erkannt</summary><p class="hin" style="margin-top:12px">${D.begriffe[t].map(esc).join(", ")}</p><p class="fuss">Die Liste steht in einstellungen/themen.toml und lässt sich dort ändern.</p></details></section></div>`}];
-
-A.ki=["KI im Plenum",()=>{
- const K=D.K,ms=monate(),gr=gruppen(),dn=D.deutungen.map(x=>x[0]),n={},m={},wm={};
- for(const k of K){const b=D.b[k[0]];n[b.g]=(n[b.g]||0)+1;for(const d of k[1])m[b.g+"_"+d]=(m[b.g+"_"+d]||0)+1}for(const b of B)wm[b.g+"_"+b.m]=(wm[b.g+"_"+b.m]||0)+b[6];
- const ges=dn.map((_,d)=>K.filter(k=>k[1].includes(d)).length),ord=dn.map((_,i)=>i).sort((a,b)=>ges[b]-ges[a]),an=(g,d)=>(m[g+"_"+d]||0)/(n[g]||1);
- if(!K.length)return kopf("Im gewählten Zeitraum fällt KI nicht","Bitte einen längeren Zeitraum wählen.");
- const zz=gr.filter(g=>n[g]>=20).flatMap(g=>ord.map(d=>[g,d,an(g,d)-ges[d]/K.length])),auf=zz.length?groesste(zz,x=>x[2]):null,mx=Math.max(...gr.flatMap(g=>ord.map(d=>an(g,d))));
- const jm=ms.map(x=>K.filter(k=>D.b[k[0]].m==x).length/summe(B.filter(b=>b.m==x),b=>b[6])*1e5),pk=jm.indexOf(Math.max(...jm)),L=K.filter(k=>(S.deut<0||k[1].includes(S.deut))&&(S.kg===""||D.b[k[0]].g==S.kg));
- const wmg=g=>summe(B.filter(b=>b.g==g),b=>b[6]),dichte=gr.map(g=>[g,(n[g]||0)/wmg(g)*1e5]),dh=groesste(dichte,x=>x[1]),kt=D.themen.indexOf("Künstliche Intelligenz");
- return kopf(`Über KI spricht das Plenum vor allem als Frage von ${esc(dn[ord[0]])}`,`${f0(100*ges[ord[0]]/K.length)} % der ${f0(K.length)} Passagen stehen in diesem Zusammenhang. ${auf?`Am stärksten weicht ${WER[auf[0]].replace("Die","die").replace("die Grünen","die Fraktion der Grünen")} ab: Bei ${verb(auf[0],"ihr","ihr")} geht es zu ${f0(100*an(auf[0],auf[1]))} % um ${esc(dn[auf[1]])}, im Schnitt aller zu ${f0(100*ges[auf[1]]/K.length)} %.`:""}`)+
- `<div class="raster">`+karte(12,auf?`${WER[auf[0]]} ${verb(auf[0],"betont","betonen")} ${esc(dn[auf[1]])} stärker als alle anderen`:"In welchem Zusammenhang die Gruppen über KI sprechen","Anteil der KI-Passagen einer Gruppe, in denen der Zusammenhang vorkommt, in Prozent. Mehrere Zusammenhänge je Passage sind möglich",
- `<div class="roll"><table class="waerme gross"><thead><tr><th></th>${gr.map(g=>`<th>${punkt(g)}${G(g)}<br>${n[g]||0} Passagen</th>`).join("")}<th>Alle<br>${K.length} Passagen</th></tr></thead><tbody>${ord.map(d=>`<tr><th><button data-deut="${d}">${esc(dn[d])}</button></th>${gr.map(g=>zelle(an(g,d),mx,f0(100*an(g,d)),`${G(g)}, ${dn[d]}\n${m[g+"_"+d]||0} von ${n[g]||0} Passagen`)).join("")}<td>${f0(100*ges[d]/K.length)}</td></tr>`).join("")}</tbody></table></div>`,`Passage: Satz mit KI-Bezug und je ein Nachbarsatz. ${f0(K.filter(k=>!k[1].length).length)} Passagen ohne erkannten Zusammenhang sind mitgezählt. Kleine Gruppen schwanken stark, die Zuordnung ist noch nicht von Hand geprüft.`)+
- karte(8,`Im ${MONAT[ms[pk]-1]} war KI am häufigsten Thema`,"Passagen mit KI-Bezug je 100.000 Wörter, alle Gruppen",linien(mn(ms),[{n:"KI",farbe:AK,w:jm}],{r:20,f:f0}))+
- karte(4,`${WER[dh[0]]} ${verb(dh[0],"spricht","sprechen")} am häufigsten über KI`,"Passagen je 100.000 Wörter der Gruppe",balken(dichte.map(([g,v])=>({n:G(g),g,v,t:f0(v),farbe:FARBE[g]})),{b:104}))+
- (kt>=0?karte(12,"So unterscheiden sich die Fraktionen in der Wortwahl","Auffällige Substantive in Beiträgen, die KI zum Thema haben. Berechnet über das ganze Jahr",`<div class="woerter">${FR.map(g=>`<div><h4>${punkt(g)}${G(g)}</h4>${woerter(D.typischThema[S.reg][kt][G(g)],8)}</div>`).join("")}</div>`,"Verfahren: Log-Odds, mindestens drei Personen je Wort."):"")+
- `<section class="k s12"><div class="zeile"><h3>${f0(L.length)} Passagen im Wortlaut</h3><div class="g" style="display:flex;gap:8px;flex-wrap:wrap"><select id="deut" aria-label="Zusammenhang"><option value="-1">Alle Zusammenhänge</option>${dn.map((x,i)=>`<option value="${i}" ${S.deut==i?"selected":""}>${esc(x)}</option>`).join("")}</select><select id="kg" aria-label="Gruppe"><option value="">Alle Gruppen</option>${gr.map(g=>`<option value="${g}" ${S.kg===String(g)?"selected":""}>${G(g)}</option>`).join("")}</select></div></div>${[...L].reverse().slice(0,25).map(k=>zeile(D.b[k[0]],markiere(k[2],kiMuster()))).join("")}${L.length>25?`<p class="fuss">Angezeigt werden die neuesten 25.</p>`:""}</section></div>`}];
 
 function kennzahlen(g){const E=B.filter(b=>b.g==g),w=summe(E,b=>b[6]);let rein=0,raus=0,bRein=0;
  for(const r of D.R){const zu=D.b[r[0]].g;if(r[1]==1){if(zu==g&&r[2]!=g)rein++;if(r[2]==g&&zu!=g)raus++}if(r[1]==0&&zu==g&&r[2]!=g)bRein++}
@@ -276,12 +260,11 @@ A.suche=["Suche",()=>{
  `<section class="k s4"><h3>Gezählte Nennungen</h3><p class="hin">Alle Schreibweisen zusammen</p><table><thead><tr><th>Begriff</th><th class="z">Nennungen</th><th class="z">Beiträge</th></tr></thead><tbody>${l.map((t,i)=>`<tr><td><span class="punkt" style="background:${HUE[i]}"></span>${esc(t)}${gruppeVon(t).length>1?`<br><span style="color:var(--leise);font-size:12px">mit ${esc(gruppeVon(t).filter(x=>x.toLowerCase()!=t.toLowerCase()).join(", "))}</span>`:""}</td><td class="z">${f0(st[i].n)}</td><td class="z">${f0(st[i].b)}</td></tr>`).join("")}</tbody></table>${quelle()}</section>`+
  karte(8,"Wer die Begriffe am dichtesten benutzt","Nennungen je 10.000 Wörter der Gruppe, damit große und kleine Fraktionen vergleichbar sind",`<div class="roll"><table><thead><tr><th></th>${l.map((t,i)=>`<th><span class="punkt" style="background:${HUE[i]}"></span>${esc(t)}</th>`).join("")}</tr></thead><tbody>${gr.map(g=>`<tr><td class="nw">${punkt(g)}${G(g)}</td>${l.map((t,i)=>{const v=rate(i,g),mx=Math.max(...gr.map(x=>rate(i,x)),1e-9);return `<td data-tip="${esc(`${G(g)}, ${t}\n${f0(st[i].g[g]||0)} Nennungen`)}"><span style="display:grid;grid-template-columns:1fr 36px;gap:8px;align-items:center;min-width:96px"><span class="bahn"><i style="width:${100*v/mx}%;background:${HUE[i]}"></i></span><span class="z">${f1(v)}</span></span></td>`}).join("")}</tr>`).join("")}</tbody></table></div>`)+
  karte(4,`${esc(pers(top(pp,1)[0][0])[0])} nennt sie am häufigsten`,"Nennungen aller Begriffe zusammen",rang(top(pp,8).map(([p,v])=>({n:pers(p)[0],g:pg(p),v,t:f0(v),attr:`data-person="${p}"`})),{b:170}))+`</div>`;
- return h+`<section class="k" style="margin-top:16px"><div class="zeile"><h3>${f0(Q.length)} Beiträge gefunden</h3>${Q.length?`<button class="neben" data-los="csvsuche">Trefferliste als CSV</button>`:""}</div><div id="liste">${trefferliste()}</div></section><p class="fuss">„Wortanfang“ findet mit Rente auch Rentenpaket, aber nicht Kapitalrente. „Auch mitten im Wort“ findet beides, liefert bei kurzen Begriffen aber Fehltreffer (Referentenentwurf). Abkürzungen wie KI oder EU gelten immer als ganzes Wort. Synonyme stehen in einstellungen/synonyme.toml.</p>`}];
+ return h+`<section class="k" style="margin-top:16px"><div class="zeile"><h3>${f0(Q.length)} Beiträge gefunden</h3>${Q.length?`<button class="neben" data-los="csvsuche">Trefferliste als CSV</button>`:""}</div><div id="liste">${trefferliste()}</div></section><p class="fuss">„Wortanfang“ findet mit Rente auch Rentenpaket, aber nicht Kapitalrente. „Auch mitten im Wort“ findet beides, liefert bei kurzen Begriffen aber Fehltreffer (Referentenentwurf). Abkürzungen wie EU oder NATO gelten immer als ganzes Wort. Synonyme stehen in einstellungen/synonyme.toml.</p>`}];
 function markiere(t,mu){const st=[];for(const m of mu)for(const x of t.matchAll(m))st.push([x.index,x.index+x[0].length]);
  st.sort((a,b)=>a[0]-b[0]);let o="",p=0;for(const[a,b]of st){if(a<p)continue;o+=esc(t.slice(p,a))+"<mark>"+esc(t.slice(a,b))+"</mark>";p=b}return o+esc(t.slice(p))}
 function schnipsel(t,mu){if(!mu.length)return anriss(t,240);let i=1e9;for(const m of mu){const x=t.search(m);if(x>=0)i=Math.min(i,x)}if(i==1e9)i=0;
  let a=Math.max(0,i-110);if(a)a=t.indexOf(" ",a)+1;return(a?"… ":"")+markiere(t.slice(a,i+170).replace(/\n/g," ").replace(/\s\S*$/,""),mu)+" …"}
-const kiMuster=()=>[/(?<!\p{L})KI(?!\p{L})/gu,/künstliche[nrsm]? Intelligenz|chatbot|deepfake|sprachmodell|ChatGPT/giu];
 const aktMuster=()=>begriffe(S.such).flatMap(muster);
 function zeile(b,text,n){const s=D.sitzungen[b[0]];return `<button class="treffer" data-rede="${b.i}"><span class="m">${punkt(b.g)}<b>${esc(pers(b[2])[0])}</b>${G(pers(b[2])[1])} · ${dat(s[1])} · ${esc(kurz(s[5][b[1]],80))}${n?` · ${n} ${n==1?"Nennung":"Nennungen"}`:""}</span>${text}</button>`}
 function trefferliste(){const mu=aktMuster();return Q.slice(0,S.zeig).map(([b,n])=>zeile(b,schnipsel(b[8],mu),n)).join("")+(Q.length>S.zeig?`<p><button class="neben" data-los="mehr">Weitere 30 anzeigen</button></p>`:"")}
@@ -319,7 +302,6 @@ A.methode=["Methode",()=>{const r=summe(D.kontrolle,x=>x[1]),g=summe(D.kontrolle
  <li><b>Reden zu Protokoll</b> (${D.b.filter(b=>b[4]&2).length} Beiträge) zählen bei Themen und Suche mit, nicht bei den Redeanteilen.</li>
  <li><b>Regierung:</b> wahlweise eigene Gruppe oder bei der Partei. Die Partei stammt aus den Abstimmungslisten. Bei acht Mitgliedern ohne Bundestagsmandat ist sie von Hand eingetragen, Parteilose zählen zu der Seite, die sie benannt hat.</li>
  <li><b>Themen:</b> Zuordnung über Begriffslisten. Ein Thema zählt ab sechs Treffern je 1.000 Wörter, höchstens drei je Beitrag. ${f0(ohne)} von ${f0(D.b.length)} Beiträgen bleiben ohne Thema, meist kurze Wortwechsel.</li>
- <li><b>KI-Zusammenhänge:</b> Begriffslisten, angewandt auf ${f0(D.ki.length)} Passagen. Eine Passage umfasst den Satz mit KI-Bezug und je einen Satz davor und danach.</li>
  <li><b>Typische Wörter:</b> Log-Odds mit Dirichlet-Prior nach Monroe, Colaresi und Quinn (2008). Namen und Füllwörter sind entfernt.</li>
  <li><b>Abstimmungen:</b> alle ${D.abst.length} namentlichen Abstimmungen, ausgezählt aus den Namenslisten und mit dem amtlichen Ergebnis abgeglichen. Titel, Antragsteller und Thema sind von Hand ergänzt.</li></ul>
  <h3>Was die Zahlen nicht sagen</h3><ul><li>Redezeit wird nach Fraktionsgröße verteilt. Viel zu reden ist keine Leistung, sondern Vereinbarung.</li><li>Ein häufiges Wort verrät nicht, ob jemand dafür oder dagegen ist.</li><li>Zwei Fraktionen können aus gegensätzlichen Gründen gleich abstimmen.</li><li>Die Überschriften entstehen automatisch aus den Zahlen. Sie nennen den größten Wert, nicht den wichtigsten Grund.</li></ul></section>
@@ -328,7 +310,7 @@ A.methode=["Methode",()=>{const r=summe(D.kontrolle,x=>x[1]),g=summe(D.kontrolle
 
 /* ---------- Dialoge ---------- */
 function dialog(titel,unter,inhalt){const d=$("#dlg");d.innerHTML=`<div class="dk"><div><h2>${titel}</h2><div style="color:var(--leise);font-size:13px">${unter}</div></div><button class="neben" data-los="zu">Schließen</button></div><div class="di">${inhalt}</div>`;if(!d.open)d.showModal();d.scrollTop=0}
-function zeigeRede(i){const b=D.b[i],s=D.sitzungen[b[0]],p=pers(b[2]),mu=ansicht=="suche"?aktMuster():ansicht=="ki"?kiMuster():[];let h="",k=0;
+function zeigeRede(i){const b=D.b[i],s=D.sitzungen[b[0]],p=pers(b[2]),mu=ansicht=="suche"?aktMuster():[];let h="",k=0;
  const kom=n=>{while(k<b[9].length&&b[9][k][0]<=n)h+=`<p class="kom">${esc(b[9][k++][1])}</p>`};b[8].split("\n").forEach((a,n)=>{kom(n);h+=`<p>${markiere(a,mu)}</p>`});kom(1e9);
  const andere=D.b.filter(x=>x[3]==b[3]&&x!==b);
  dialog(punkt(b.g)+esc(p[0]),`${p[2]?esc(p[2]):G(p[1])} · ${s[0]}. Sitzung, ${dat(s[1])}${b[5]?` · Protokollseite ${b[5]}`:""} · ${f0(b[6])} Wörter`,
@@ -344,10 +326,10 @@ function zeigeTop(k){const[s,o]=k.split("_").map(Number),q=D.sitzungen[s],E=D.b.
 /* ---------- Steuerung ---------- */
 function male(oben=true){main.innerHTML=A[ansicht][1]();document.querySelectorAll("nav button").forEach(b=>b.dataset.nav==ansicht?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));if(oben)scrollTo(0,0)}
 function gehe(a){ansicht=a;try{history.replaceState(null,"","#"+a)}catch(e){}male()}
-document.addEventListener("click",e=>{const el=e.target.closest("[data-nav],[data-thema],[data-gruppe],[data-matrix],[data-wort],[data-person],[data-rede],[data-top],[data-ruf],[data-sort],[data-los],[data-reg],[data-abst],[data-deut]");if(!el)return;const d=el.dataset;
- if(d.nav)gehe(d.nav);else if(d.reg){S.reg=d.reg;if(S.sg=="5")S.sg="";if(S.kg=="5")S.kg="";filtern();male(false)}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-nav],[data-thema],[data-gruppe],[data-matrix],[data-wort],[data-person],[data-rede],[data-top],[data-ruf],[data-sort],[data-los],[data-reg],[data-abst]");if(!el)return;const d=el.dataset;
+ if(d.nav)gehe(d.nav);else if(d.reg){S.reg=d.reg;if(S.sg=="5")S.sg="";filtern();male(false)}
  else if(d.thema){S.thema=+d.thema;ansicht=="themen"?male(false):gehe("themen")}else if(d.gruppe){S.gruppe=+d.gruppe;ansicht=="fraktionen"?male(false):gehe("fraktionen")}
- else if(d.matrix){S.matrix=+d.matrix;male(false)}else if(d.deut){S.deut=+d.deut;male(false);$("#deut").scrollIntoView({block:"center"})}
+ else if(d.matrix){S.matrix=+d.matrix;male(false)}
  else if(d.abst){S.abst=+d.abst;const y=$("#ablist"),st=y?y.scrollTop:0;if(ansicht=="abstimmungen"){male(false);$("#ablist").scrollTop=st}else gehe("abstimmungen")}
  else if(d.wort){S.such=d.wort;S.modus="ganz";S.sg=S.st="";gehe("suche")}else if(d.person)zeigePerson(+d.person);else if(d.rede)zeigeRede(+d.rede);else if(d.top)zeigeTop(d.top);
  else if(d.ruf)dialog(esc(pers(d.ruf)[0]),"Zurufe im Wortlaut",zurufliste(D.R.filter(r=>r[1]==1&&r[3]==d.ruf&&r[4])));
@@ -361,7 +343,7 @@ $("#dlg").addEventListener("click",e=>{if(e.target==$("#dlg"))$("#dlg").close()}
 document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id=="sf")suchen();if(e.target.id=="zf"){const q=$("#zq").value.trim().toLowerCase();if(q)$("#zliste").innerHTML=zurufliste(D.R.filter(r=>r[1]==1&&r[4].toLowerCase().includes(q)))}});
 function suchen(){S.such=$("#sq").value;S.modus=$("#sw").value;S.syn=$("#sy").checked;S.sg=$("#sg").value;S.st=$("#st").value;male(false)}
 document.addEventListener("change",e=>{const i=e.target.id,v=e.target.value;if(i=="von"||i=="bis"){vonM=+$("#von").value;bisM=+$("#bis").value;if(vonM>bisM){if(i=="von")bisM=vonM;else vonM=bisM;$("#von").value=vonM;$("#bis").value=bisM}filtern();male(false)}
- else if(["sw","sg","st","sy"].includes(i))suchen();else if(i=="rel"){S.rel=e.target.checked;male(false)}else if(i=="vf"){S.vf=v;male(false)}else if(i=="deut"){S.deut=+v;male(false)}else if(i=="kg"){S.kg=v;male(false)}else if(i=="pg"){S.pg=v;$("#ptab").innerHTML=ptabelle(PW)}});
+ else if(["sw","sg","st","sy"].includes(i))suchen();else if(i=="rel"){S.rel=e.target.checked;male(false)}else if(i=="vf"){S.vf=v;male(false)}else if(i=="pg"){S.pg=v;$("#ptab").innerHTML=ptabelle(PW)}});
 document.addEventListener("input",e=>{if(e.target.id=="pf"){S.pf=e.target.value;$("#ptab").innerHTML=ptabelle(PW)}});
 const tip=$("#tip");document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(!t){tip.style.display="none";return}tip.textContent=t.dataset.tip;tip.style.display="block";tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-10)+"px";tip.style.top=Math.min(e.clientY+16,innerHeight-tip.offsetHeight-10)+"px"});
 
@@ -370,7 +352,7 @@ const tip=$("#tip");document.addEventListener("pointermove",e=>{const t=e.target
  D.b.forEach((b,i)=>{b.i=i;b.m=+D.sitzungen[b[0]][1].slice(5,7)});D.abst.forEach((a,i)=>a.i=i);S.thema=Math.max(0,D.themen.indexOf("Rente"));
  const ms=[...new Set(D.b.map(b=>b.m))].sort((a,b)=>a-b),J=D.sitzungen[0][1].slice(0,4);vonM=ms[0];bisM=ms[ms.length-1];
  for(const id of["von","bis"])$("#"+id).innerHTML=ms.map(m=>`<option value="${m}">${MON[m-1]} ${J}</option>`).join("");$("#von").value=vonM;$("#bis").value=bisM;
- $("#nav").innerHTML=[["Auswerten",["ueberblick","themen","ki","fraktionen","abstimmungen"]],["Nachschlagen",["suche","zurufe","personen","sitzungen"]],["Hintergrund",["methode"]]].map(([t,l])=>`<div><h2>${t}</h2>${l.map(k=>`<button data-nav="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${A[k][0]}</button>`).join("")}</div>`).join("");
+ $("#nav").innerHTML=[["Auswerten",["ueberblick","themen","fraktionen","abstimmungen"]],["Nachschlagen",["suche","zurufe","personen","sitzungen"]],["Hintergrund",["methode"]]].map(([t,l])=>`<div><h2>${t}</h2>${l.map(k=>`<button data-nav="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${A[k][0]}</button>`).join("")}</div>`).join("");
  $("#stand").textContent=`Datenstand: ${D.sitzungen[D.sitzungen.length-1][0]}. Sitzung, ${dat(D.sitzungen[D.sitzungen.length-1][1])}`;$("#leiste").hidden=false;filtern();
  const h=location.hash.slice(1);if(A[h])ansicht=h;male()
 }catch(f){console.error(f);main.innerHTML=`<p>Die Daten konnten nicht geladen werden. Bitte einen aktuellen Browser verwenden (Edge, Chrome oder Firefox). Meldung: ${esc(f.message)}</p>`}})();

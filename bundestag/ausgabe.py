@@ -7,7 +7,6 @@ from pathlib import Path
 
 from .abstimmungen import STIMMEN, parteien
 from .einlesen import EINZELPLAENE, GRUPPEN
-from .ki import deuten, passagen
 from .statistik import inhaltswoerter, typische_woerter, zaehle
 from .zurufe import FRAKTIONEN, zerlege
 
@@ -46,7 +45,7 @@ def typisch_je_gruppe(beitraege, gruppen, gruppe_von, erlaubt, anzahl, **grenzen
     return ergebnis
 
 
-def berechne(sitzungen, themen, deutungen, angaben, regierung, fuellwoerter, synonyme, melde=print):
+def berechne(sitzungen, themen, angaben, regierung, fuellwoerter, synonyme, melde=print):
     alle = [b for s in sitzungen for b in s.beitraege]
     zuordnung = {id(b): themen.zuordnen(b.text) for b in alle}
     melde("  Themen zugeordnet")
@@ -67,7 +66,7 @@ def berechne(sitzungen, themen, deutungen, angaben, regierung, fuellwoerter, syn
             personen.append([name, GRUPPEN.index(gruppe), amt, GRUPPEN.index(seite)])
         return index[schluessel]
 
-    reden, zeilen, reaktionen, ki = {}, [], [], []
+    reden, zeilen, reaktionen = {}, [], []
     for si, s in enumerate(sitzungen):
         for b in s.beitraege:
             nr = len(zeilen)
@@ -78,8 +77,7 @@ def berechne(sitzungen, themen, deutungen, angaben, regierung, fuellwoerter, syn
                 for r in zerlege(kommentar):
                     reaktionen.append([nr, TYPEN.index(r.typ), GRUPPEN.index(r.gruppe),
                                        person(r.name, r.gruppe) if r.name else -1, r.text])
-            ki += [[nr, deuten(p, deutungen), p] for p in passagen(b.text)]
-    melde(f"  {len(reaktionen)} Reaktionen aus dem Plenum, {len(ki)} Passagen zu KI")
+    melde(f"  {len(reaktionen)} Reaktionen aus dem Plenum erkannt")
 
     stelle = {s.nr: i for i, s in enumerate(sitzungen)}
     voten = []
@@ -111,9 +109,9 @@ def berechne(sitzungen, themen, deutungen, angaben, regierung, fuellwoerter, syn
     return {
         "gruppen": GRUPPEN, "typen": TYPEN, "themen": themen.namen,
         "begriffe": [t.begriffe for t in themen.liste],
-        "deutungen": [[t.name, t.begriffe] for t in deutungen.liste], "synonyme": synonyme,
+        "synonyme": synonyme,
         "sitzungen": [[s.nr, s.datum, s.beginn, s.ende, s.dauer, s.tops] for s in sitzungen],
-        "personen": personen, "b": zeilen, "r": reaktionen, "ki": ki, "abst": voten,
+        "personen": personen, "b": zeilen, "r": reaktionen, "abst": voten,
         "typisch": typisch, "typischThema": je_thema,
         "kontrolle": pruefe_themen(sitzungen, zuordnung, themen.namen),
     }, automatisch
@@ -143,7 +141,6 @@ def schreibe_sqlite(daten, ziel):
         CREATE TABLE themen (id INTEGER PRIMARY KEY, name TEXT);
         CREATE TABLE beitrag_thema (beitrag_id INT, thema_id INT, rang INT);
         CREATE TABLE reaktionen (beitrag_id INT, typ TEXT, von_gruppe TEXT, von_person_id INT, wortlaut TEXT);
-        CREATE TABLE ki_passagen (beitrag_id INT, zusammenhang TEXT, text TEXT);
         CREATE TABLE abstimmungen (id INTEGER PRIMARY KEY, sitzung_id INT, titel TEXT, von TEXT, thema_id INT,
                                    umgekehrt INT, ansage TEXT);
         CREATE TABLE stimmen (abstimmung_id INT, person_id INT, stimme TEXT);
@@ -161,8 +158,6 @@ def schreibe_sqlite(daten, ziel):
                    [[i, th, rang] for i, b in enumerate(daten["b"]) for rang, th in enumerate(b[7], 1)])
     db.executemany("INSERT INTO reaktionen VALUES (?,?,?,?,?)",
                    [[r[0], t[r[1]], g[r[2]], None if r[3] < 0 else r[3], r[4]] for r in daten["r"]])
-    db.executemany("INSERT INTO ki_passagen VALUES (?,?,?)",
-                   [[k[0], ", ".join(daten["deutungen"][i][0] for i in k[1]), k[2]] for k in daten["ki"]])
     db.executemany("INSERT INTO abstimmungen VALUES (?,?,?,?,?,?,?)",
                    [[i, a[0], a[1], a[2], a[3], a[4] & 1, a[5]] for i, a in enumerate(daten["abst"])])
     db.executemany("INSERT INTO stimmen VALUES (?,?,?)",

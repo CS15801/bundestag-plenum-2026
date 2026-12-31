@@ -11,7 +11,6 @@ sys.path.insert(0, str(ORDNER))
 
 from bundestag.abstimmungen import lade_angaben  # noqa: E402
 from bundestag.einlesen import gruppe_von, lies_alles, lies_sitzung  # noqa: E402
-from bundestag.ki import deuten, passagen  # noqa: E402
 from bundestag.pruefung import lies_blatt, vergleiche  # noqa: E402
 from bundestag.statistik import typische_woerter  # noqa: E402
 from bundestag.themen import Themen  # noqa: E402
@@ -79,20 +78,6 @@ class Zuordnung(unittest.TestCase):
 
     def test_bekannte_fehltreffer(self):
         self.assertEqual(self.thema("Das ist zugleich ein transparenter Referentenentwurf, der sich lohnt."), [])
-
-
-class KI(unittest.TestCase):
-    def test_passage_mit_nachbarsaetzen(self):
-        text = "Erster Satz. Wir nutzen künstlicher Intelligenz wegen viel. Dritter Satz. Vierter Satz."
-        self.assertEqual(passagen(text), ["Erster Satz. Wir nutzen künstlicher Intelligenz wegen viel. Dritter Satz."])
-
-    def test_woerter_mit_ki_im_innern_zaehlen_nicht(self):
-        self.assertEqual(passagen("Der SKI-Verband tagt in Kiew. Die KITA hat zu."), [])
-
-    def test_zusammenhang(self):
-        d = Themen(ORDNER / "einstellungen" / "ki_deutungen.toml")
-        self.assertIn("Überwachung und Sicherheit",
-                      [d.namen[i] for i in deuten("KI darf nicht der Überwachung dienen.", d)])
 
 
 class Abstimmungen(unittest.TestCase):

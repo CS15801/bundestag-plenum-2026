@@ -26,7 +26,6 @@ Das dauert etwa eine halbe Minute. In `ausgabe` liegen danach das Dashboard und 
 | Datei in `einstellungen` | Inhalt |
 | --- | --- |
 | `themen.toml` | Themen und ihre Begriffe |
-| `ki_deutungen.toml` | Zusammenhänge, in denen über KI gesprochen wird |
 | `abstimmungen.toml` | Titel, Antragsteller und Thema der Abstimmungen |
 | `synonyme.toml` | Schreibweisen, die die Suche gemeinsam zählt |
 | `regierung.toml` | Partei der Regierungsmitglieder ohne Mandat |
@@ -42,7 +41,6 @@ Das dauert etwa eine halbe Minute. In `ausgabe` liegen danach das Dashboard und 
 
 - **Abstimmungen:** Alle 66 Auszählungen stimmen mit dem amtlichen Ergebnis überein, ein Test prüft das. Titel, Antragsteller und Thema sind von Hand ergänzt. Oft wird über die Empfehlung abgestimmt, einen Antrag abzulehnen. Das Dashboard rechnet das um: „dafür“ heißt immer für das Vorhaben.
 - **Themen:** Bei Haushaltsreden passt die Zuordnung in 529 von 591 Fällen (90 %). Für andere Debatten steht die Prüfung von Hand noch aus.
-- **KI-Zusammenhänge:** ebenfalls über Begriffslisten bestimmt und noch nicht von Hand geprüft. Kleine Fraktionen haben wenige Passagen, ihre Anteile schwanken stark.
 - Häufigkeit sagt nichts über Zustimmung oder Ablehnung.
 
 ## Daten und Lizenz
