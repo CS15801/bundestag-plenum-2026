@@ -1,0 +1,11 @@
+# Schreibweisen, die die Suche gemeinsam zählt. Wer einen Begriff der Gruppe eingibt, sucht alle.
+gruppen = [
+  ["KI", "künstliche Intelligenz"],
+  ["EU", "Europäische Union"],
+  ["USA", "Vereinigte Staaten"],
+  ["UN", "Vereinte Nationen"],
+  ["AKW", "Atomkraftwerk", "Kernkraftwerk"],
+  ["Kernkraft", "Atomkraft", "Kernenergie", "Atomenergie"],
+  ["Mindestlohn", "gesetzliche Lohnuntergrenze"],
+  ["NIPT", "Pränataltest"],
+]

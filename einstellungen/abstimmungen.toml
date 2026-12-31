@@ -1,0 +1,357 @@
+# Titel, Antragsteller und Thema der namentlichen Abstimmungen, von Hand aus den Protokollen ergänzt.
+# Schlüssel: Sitzung.laufende Nummer im Protokoll
+#
+# umkehren = true: Abgestimmt wurde über die Empfehlung, den Antrag ABZULEHNEN.
+#                  Ein Ja bedeutet dann: gegen das Vorhaben. Das Dashboard rechnet das um.
+# frei = true:     fraktionsübergreifender Antrag, die Fraktionen stimmten nicht geschlossen ab.
+
+["56.1"]
+titel = "Irak-Einsatz der Bundeswehr fortsetzen"
+von = "Regierung"
+thema = "Verteidigung und Bundeswehr"
+
+["56.2"]
+titel = "Strafgesetz zur Politikerbeleidigung (§ 188) abschaffen"
+von = "AfD"
+thema = "Demokratie, Recht und Medien"
+
+["60.1"]
+titel = "Europäisches Asylsystem in deutsches Recht umsetzen (GEAS)"
+von = "Regierung"
+thema = "Migration und Asyl"
+
+["62.1"]
+titel = "Bürgergeld-Gesetz ändern (SGB II)"
+von = "Regierung"
+thema = "Arbeit und Sozialstaat"
+
+["67.1"]
+titel = "Einbürgerungspolitik verschärfen"
+von = "AfD"
+thema = "Migration und Asyl"
+umkehren = true
+
+["68.1"]
+titel = "Unternehmen und Verbraucher wegen Energiepreisen entlasten"
+von = "AfD"
+thema = "Energie"
+umkehren = true
+
+["75.1"]
+titel = "Energiesteuer auf Kraftstoffe vorübergehend senken"
+von = "Koalition"
+thema = "Haushalt, Steuern und Schulden"
+
+["75.2"]
+titel = "Stromsteuer ändern"
+von = "Grüne"
+thema = "Energie"
+
+["75.3"]
+titel = "Pendlerpauschale auf 50 Cent erhöhen"
+von = "AfD"
+thema = "Haushalt, Steuern und Schulden"
+umkehren = true
+
+["75.4"]
+titel = "Auf eine Übergewinnsteuer verzichten"
+von = "AfD"
+thema = "Haushalt, Steuern und Schulden"
+umkehren = true
+
+["78.1"]
+titel = "Stellungnahme zum EU-Haushalt 2028 bis 2034"
+von = "Grüne"
+thema = "Europäische Union"
+umkehren = true
+
+["81.1"]
+titel = "Arzneimittelversorgung durch Apotheken sichern"
+von = "AfD"
+thema = "Gesundheit und Pflege"
+umkehren = true
+
+["83.1"]
+titel = "BAföG reformieren"
+von = "Grüne"
+thema = "Bildung und Forschung"
+umkehren = true
+
+["83.2"]
+titel = "Einsatz in Bosnien und Herzegowina fortsetzen (EUFOR ALTHEA)"
+von = "Regierung"
+thema = "Verteidigung und Bundeswehr"
+
+["83.3"]
+titel = "Einsatz im Kosovo fortsetzen (KFOR)"
+von = "Regierung"
+thema = "Verteidigung und Bundeswehr"
+
+["84.1"]
+titel = "Missbräuchliche Anerkennung der Vaterschaft verhindern"
+von = "Regierung"
+thema = "Migration und Asyl"
+
+["86.1"]
+titel = "Einsatz vor dem Libanon fortsetzen (UNIFIL)"
+von = "Regierung"
+thema = "Verteidigung und Bundeswehr"
+
+["88.1"]
+titel = "Ukraine zusätzlich militärisch und humanitär unterstützen"
+von = "Grüne"
+thema = "Ukraine und Russland"
+
+["89.1"]
+titel = "Tempolimit einführen"
+von = "Grüne"
+thema = "Verkehr und Infrastruktur"
+
+["90.1"]
+titel = "Beitragssätze der Krankenkassen stabilisieren"
+von = "Regierung"
+thema = "Gesundheit und Pflege"
+
+["90.2"]
+titel = "Entschließung zum Beitragsgesetz (Drucksache 21/7019)"
+von = "Linke"
+thema = "Gesundheit und Pflege"
+
+["90.3"]
+titel = "Entschließung zum Beitragsgesetz (Drucksache 21/7020)"
+von = "Linke"
+thema = "Gesundheit und Pflege"
+
+["90.4"]
+titel = "Entschließung zum Beitragsgesetz (Drucksache 21/7021)"
+von = "Linke"
+thema = "Gesundheit und Pflege"
+
+["90.5"]
+titel = "Entschließung zum Beitragsgesetz (Drucksache 21/7022)"
+von = "Linke"
+thema = "Gesundheit und Pflege"
+
+["90.6"]
+titel = "Krankenversicherte entlasten"
+von = "Linke"
+thema = "Gesundheit und Pflege"
+umkehren = true
+
+["90.7"]
+titel = "Heizungsrecht ändern (Gebäudeenergiegesetz)"
+von = "Regierung"
+thema = "Energie"
+
+["90.8"]
+titel = "Spitzensport fördern und Sportagentur gründen"
+von = "Regierung"
+thema = "Haushalt, Steuern und Schulden"
+
+["96.1"]
+titel = "Klimaanpassung im Grundgesetz verankern"
+von = "Grüne"
+thema = "Klima und Umwelt"
+
+["97.1"]
+titel = "Bundespolizeigesetz modernisieren"
+von = "Regierung"
+thema = "Innere Sicherheit"
+
+["97.2"]
+titel = "Aufsicht über Versicherungen ändern (Teile des Gesetzes)"
+von = "Regierung"
+thema = "Wirtschaft und Industrie"
+
+["97.3"]
+titel = "Entschließung zum Versicherungsgesetz (Drucksache 21/8195)"
+von = "Grüne"
+thema = "Haushalt, Steuern und Schulden"
+
+["99.1"]
+titel = "Share Deals reformieren, Privilegien für Immobilienkonzerne abschaffen"
+von = "Grüne"
+thema = "Haushalt, Steuern und Schulden"
+umkehren = true
+
+["99.2"]
+titel = "Ausnahmen bei großen Erbschaften abschaffen"
+von = "Grüne"
+thema = "Haushalt, Steuern und Schulden"
+umkehren = true
+
+["99.3"]
+titel = "Organisierte Steuerhinterziehung stärker bekämpfen (Cum-Cum, Cum-Ex)"
+von = "Grüne"
+thema = "Haushalt, Steuern und Schulden"
+umkehren = true
+
+["99.4"]
+titel = "Regel für 300 Wohnungen in der Erbschaftsteuer abschaffen"
+von = "Grüne"
+thema = "Haushalt, Steuern und Schulden"
+umkehren = true
+
+["99.5"]
+titel = "Gewinne mit Kryptowerten besteuern"
+von = "Grüne"
+thema = "Haushalt, Steuern und Schulden"
+
+["99.6"]
+titel = "Gewinne aus Immobilienverkäufen besteuern"
+von = "Grüne"
+thema = "Haushalt, Steuern und Schulden"
+
+["99.7"]
+titel = "Lücke in der Immobilienbesteuerung schließen"
+von = "Grüne"
+thema = "Haushalt, Steuern und Schulden"
+
+["99.8"]
+titel = "Bluttest in der Schwangerschaft: Änderungsantrag Brand und Völlers"
+von = "übergreifend"
+thema = "Gesundheit und Pflege"
+frei = true
+
+["99.9"]
+titel = "Bluttest in der Schwangerschaft: Folgen der Kassenzulassung beobachten"
+von = "übergreifend"
+thema = "Gesundheit und Pflege"
+frei = true
+
+["102.1"]
+titel = "Einsatz im Roten Meer fortsetzen (ASPIDES)"
+von = "Regierung"
+thema = "Verteidigung und Bundeswehr"
+
+["102.2"]
+titel = "Einsatz im Südsudan fortsetzen (UNMISS)"
+von = "Regierung"
+thema = "Verteidigung und Bundeswehr"
+
+["102.3"]
+titel = "Brennstoffemissionshandel ändern"
+von = "Regierung"
+thema = "Klima und Umwelt"
+
+["108.1"]
+titel = "Startchancen und Qualität in Kitas verbessern"
+von = "Regierung"
+thema = "Familie, Jugend und Gleichstellung"
+
+["108.2"]
+titel = "Entschließung zum Kita-Gesetz (Drucksache 21/9156)"
+von = "Linke"
+thema = "Familie, Jugend und Gleichstellung"
+
+["108.3"]
+titel = "Erneuerbare-Energien-Gesetz an EU-Recht anpassen"
+von = "Grüne"
+thema = "Energie"
+
+["108.4"]
+titel = "Einsatz im Mittelmeer fortsetzen (IRINI)"
+von = "Regierung"
+thema = "Verteidigung und Bundeswehr"
+
+["108.5"]
+titel = "Kindergeld nur zur Hälfte auf den Unterhaltsvorschuss anrechnen"
+von = "Linke"
+thema = "Familie, Jugend und Gleichstellung"
+
+["109.1"]
+titel = "Nachrichtendienste: Änderungsantrag (Drucksache 21/9163)"
+von = "Grüne"
+thema = "Innere Sicherheit"
+
+["109.2"]
+titel = "Nachrichtendienste: Änderungsantrag (Drucksache 21/9164)"
+von = "Grüne"
+thema = "Innere Sicherheit"
+
+["109.3"]
+titel = "Recht der Nachrichtendienste reformieren"
+von = "Regierung"
+thema = "Innere Sicherheit"
+
+["109.4"]
+titel = "NATO-Einsatz im Mittelmeer fortsetzen (SEA GUARDIAN)"
+von = "Regierung"
+thema = "Verteidigung und Bundeswehr"
+
+["111.1"]
+titel = "Etat des Bundeskanzlers und des Kanzleramts"
+von = "Regierung"
+thema = "Haushalt, Steuern und Schulden"
+
+["113.1"]
+titel = "Bundeshaushalt 2027"
+von = "Regierung"
+thema = "Haushalt, Steuern und Schulden"
+
+["114.1"]
+titel = "Organspende: Widerspruchslösung (erste der beiden Abstimmungen)"
+von = "übergreifend"
+thema = "Gesundheit und Pflege"
+frei = true
+
+["114.2"]
+titel = "Organspende: Widerspruchslösung (zweite der beiden Abstimmungen)"
+von = "übergreifend"
+thema = "Gesundheit und Pflege"
+frei = true
+
+["115.1"]
+titel = "Ausbau der erneuerbaren Energien neu regeln"
+von = "Regierung"
+thema = "Energie"
+
+["116.1"]
+titel = "Pflegeversicherung neu ordnen"
+von = "Regierung"
+thema = "Gesundheit und Pflege"
+
+["118.1"]
+titel = "Finanzierung der Autobahngesellschaft ändern"
+von = "Regierung"
+thema = "Verkehr und Infrastruktur"
+
+["118.2"]
+titel = "Russische Schattenflotte bekämpfen"
+von = "Grüne"
+thema = "Ukraine und Russland"
+umkehren = true
+
+["119.1"]
+titel = "Regelaltersgrenze nicht weiter erhöhen"
+von = "Linke"
+thema = "Rente"
+umkehren = true
+
+["119.2"]
+titel = "Abschlagsfreie Rente für besonders langjährig Versicherte erhalten"
+von = "Linke"
+thema = "Rente"
+umkehren = true
+
+["119.3"]
+titel = "Altersteilzeit ab 55 Jahren weiter ermöglichen"
+von = "Linke"
+thema = "Rente"
+umkehren = true
+
+["119.4"]
+titel = "Bundestagsabgeordnete in die Rentenversicherung einbeziehen"
+von = "Linke"
+thema = "Rente"
+umkehren = true
+
+["119.5"]
+titel = "Abgeordnete in die Rentenversicherung integrieren"
+von = "Grüne"
+thema = "Rente"
+
+["119.6"]
+titel = "Medizinregister stärken"
+von = "Regierung"
+thema = "Gesundheit und Pflege"

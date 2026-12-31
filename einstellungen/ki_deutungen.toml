@@ -1,0 +1,35 @@
+# Zusammenhänge, in denen im Plenum über KI gesprochen wird.
+# Gesucht wird in dem Satz mit der KI-Nennung und je einem Satz davor und danach.
+# Schreibweise der Begriffe wie in themen.toml. Eine Passage kann mehrere Zusammenhänge haben.
+
+[[thema]]
+name = "Wirtschaft und Wettbewerb"
+begriffe = ["wirtschaft", "wettbewerb", "unternehmen", "mittelstand", "start-up", "innovation", "innovativ", "wachstum", "wertschöpf", "investition", "investier", "standort", "industrie", "produktiv", "markt", "märkte", "wohlstand", "hightech", "gründer"]
+
+[[thema]]
+name = "Risiko und Schutz"
+begriffe = ["risik", "gefahr", "gefähr", "schutz", "schütz", "missbrauch", "deepfake", "manipul", "desinformation", "diskriminier", "täusch", "gewalt", "opfer", "fake", "kinder", "jugendlich", "kontrollverlust", "verantwort"]
+
+[[thema]]
+name = "Arbeit und Bildung"
+begriffe = ["arbeitsplatz", "arbeitsplätze", "arbeitswelt", "arbeitsmarkt", "beschäftigte", "arbeitnehmer", "fachkräft", "beruf", "qualifi", "weiterbild", "ausbildung", "schule", "schüler", "bildung", "lehrkräft", "studier", "hochschul", "mitbestimmung", "betriebsrat"]
+
+[[thema]]
+name = "Überwachung und Sicherheit"
+begriffe = ["überwach", "biometri", "gesichtserkennung", "polizei", "bundespolizei", "ermittl", "geheimdienst", "nachrichtendienst", "palantir", "grundrecht", "bundeswehr", "drohne", "waffe", "militär", "cyberangriff", "kriminal", "videoüberwach"]
+
+[[thema]]
+name = "Regeln und Recht"
+begriffe = ["verordnung", "regulier", "ai act", "ai-act", "gesetz", "regeln", "aufsicht", "bürokrat", "haftung", "urheber", "datenschutz", "bundesnetzagentur", "omnibus", "vorgaben", "richtlinie", "kennzeichn", "=DSGVO", "transparenz"]
+
+[[thema]]
+name = "Souveränität und Infrastruktur"
+begriffe = ["souverän", "abhängig", "unabhängig", "rechenzentr", "rechenleistung", "chip", "halbleiter", "cloud", "gigafactor", "china", "chines", "amerikan", "=USA", "europäisch", "strombedarf", "energiebedarf", "infrastruktur", "techkonzern", "tech-konzern", "techoligarch"]
+
+[[thema]]
+name = "Verwaltung und Gesundheit"
+begriffe = ["verwaltung", "behörde", "staatsmodernis", "bürgerservice", "antragsverfahren", "genehmigung", "medizin", "patient", "gesundheit", "diagnos", "pflege", "arzt", "ärzt", "krebs", "forschung"]
+
+[[thema]]
+name = "Medien und Demokratie"
+begriffe = ["medien", "rundfunk", "journalis", "nachrichten", "=ZDF", "=ARD", "öffentlichkeit", "demokrat", "meinungsfreiheit", "wahlkampf", "plattform", "social media", "algorithm", "video"]

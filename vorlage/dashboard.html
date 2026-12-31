@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plenum 2026: Auswertung der Bundestagsprotokolle</title>
+<style>
+@font-face{font-family:"Plenum Sans";font-weight:400;src:url(data:font/woff;base64,%%inter-regular%%) format("woff")}
+@font-face{font-family:"Plenum Sans";font-weight:500;src:url(data:font/woff;base64,%%inter-medium%%) format("woff")}
+:root{--grund:#fafafa;--karte:#fff;--stufe:#f4f4f5;--tinte:#171717;--zweit:#525252;--leise:#737373;--linie:rgba(23,23,23,.09);--kontext:#c9ccd1;--akzent:#17645c;--dafuer:#17645c;--dagegen:#c25e12;--enth:#c9ccd1;--kurve:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{scrollbar-gutter:stable}
+body{margin:0;background:var(--grund);color:var(--tinte);font:400 14px/20px "Plenum Sans","Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+button,select,.treffer{transition:background-color .15s var(--kurve),border-color .15s var(--kurve),color .15s var(--kurve)}
+aside{background:var(--karte);border-right:1px solid var(--linie);padding:20px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.marke{display:flex;align-items:center;gap:10px;padding:0 10px;font-size:17px;font-weight:500}
+.marke svg{width:26px;color:var(--akzent)}
+nav h2{font-size:12px;line-height:16px;font-weight:400;color:var(--leise);margin:24px 0 8px;padding:0 10px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 10px;border-radius:8px;color:var(--zweit);margin-bottom:2px}
+nav button:hover{background:var(--stufe)}nav button[aria-current=page]{background:var(--stufe);color:var(--tinte);font-weight:500}
+nav svg{width:18px;height:18px;flex:none;color:var(--leise)}nav button[aria-current=page] svg{color:var(--akzent)}
+.stand{margin-top:auto;padding:24px 10px 0;font-size:12px;line-height:16px;color:var(--leise)}
+.leiste{position:sticky;top:0;z-index:5;background:var(--grund);border-bottom:1px solid var(--linie);min-height:56px;padding:10px 32px;display:flex;gap:12px 24px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.leiste label,.leiste .g{display:flex;align-items:center;gap:8px;color:var(--zweit);font-size:13px}
+select,input[type=text]{background:var(--karte);border:1px solid #d4d4d8;border-radius:8px;height:34px;padding:0 10px}select:hover{border-color:#a1a1aa}
+.schalter{display:inline-flex;background:#ececee;border-radius:8px;padding:2px}
+.schalter button{height:30px;padding:0 12px;border-radius:6px;color:var(--zweit);font-size:13px;white-space:nowrap}
+.schalter button[aria-pressed=true]{background:var(--karte);color:var(--tinte);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:500}
+main{max-width:1440px;width:100%;margin:0 auto;padding:32px;min-height:90vh}
+h1{font-size:28px;line-height:34px;font-weight:500;margin:0;max-width:32ch;text-wrap:balance;letter-spacing:-.01em}
+.unter{color:var(--zweit);font-size:15px;line-height:22px;margin:8px 0 0;max-width:72ch}
+h3{font-size:16px;line-height:22px;font-weight:500;margin:0;max-width:60ch;text-wrap:pretty}
+.hin{color:var(--leise);font-size:13px;margin:4px 0 16px;max-width:80ch}
+.fuss{color:var(--leise);font-size:12px;line-height:16px;margin:16px 0 0;max-width:90ch}
+.raster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:24px}
+.k{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:20px 24px;min-width:0}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}
+.zahlen{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:16px;margin-top:24px}
+.zahlen>div{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:16px 20px}
+.zahlen b{display:block;font-size:28px;line-height:32px;font-weight:500;font-variant-numeric:tabular-nums;margin:4px 0}
+.zahlen span{color:var(--zweit);font-size:13px}.zahlen small{display:block;color:var(--leise);font-size:12px;line-height:16px}
+table{border-collapse:collapse;width:100%}th{font-weight:400;text-align:left;color:var(--leise);font-size:13px;vertical-align:bottom}
+th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--linie)}th:last-child,td:last-child{padding-right:0}tbody tr:last-child td{border-bottom:0}
+.z{text-align:right;font-variant-numeric:tabular-nums}th button:hover{color:var(--tinte)}th[aria-sort=ascending],th[aria-sort=descending]{color:var(--tinte)}
+.roll{overflow:auto}.nw{white-space:nowrap}
+.reihe{display:grid;grid-template-columns:var(--b,190px) minmax(40px,1fr) 60px;gap:12px;align-items:center;width:100%;min-height:28px;border-radius:6px}
+button.reihe:hover .n{color:var(--akzent)}.reihe .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bahn{position:relative;height:12px;display:block}.bahn i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;min-width:1px}
+.bahn u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tinte);box-shadow:0 0 0 2px var(--karte)}
+.punkt{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;flex:none;vertical-align:1px}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.wahl button{background:var(--karte);border:1px solid var(--linie);border-radius:8px;height:32px;padding:0 12px;color:var(--zweit);font-size:13px}
+.wahl button:hover{border-color:#a1a1aa;color:var(--tinte)}.wahl button[aria-pressed=true]{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.waerme{border-collapse:separate;border-spacing:2px}.waerme td,.waerme th{padding:0;border:0}.waerme th{padding:0 12px 0 0;color:var(--tinte);white-space:nowrap;vertical-align:middle}.waerme thead th{color:var(--leise);text-align:center;padding:0 4px 4px}
+.waerme td{height:28px;text-align:center;font-size:12px;border-radius:4px;font-variant-numeric:tabular-nums;min-width:40px}.waerme.gross td{height:44px;font-size:14px}
+.waerme th button:hover{color:var(--akzent)}
+.woerter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}.woerter h4{margin:0 0 8px;font-size:14px;font-weight:500}
+.wort{display:block;padding:2px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis}.wort:hover{color:var(--akzent)}.wort small{color:var(--leise);font-size:12px;margin-left:4px}
+.wolke{columns:2;column-gap:24px}
+.suche{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}.suche input[type=text]{flex:1 1 320px;height:44px;font-size:16px;padding:0 14px}.suche select{height:44px}
+.haupt{background:var(--tinte);color:#fff;border-radius:8px;height:44px;padding:0 20px;font-weight:500}.haupt:hover{background:#3f3f46}
+.neben{border:1px solid var(--linie);background:var(--karte);border-radius:8px;height:32px;padding:0 12px;font-size:13px;color:var(--zweit);white-space:nowrap}.neben:hover{border-color:#a1a1aa;color:var(--tinte)}
+.treffer{display:block;width:100%;border-bottom:1px solid var(--linie);padding:12px 0}.treffer:last-child{border:0}.treffer:hover b{color:var(--akzent)}
+.treffer .m{font-size:13px;color:var(--leise);display:block;margin-bottom:2px}.treffer .m b{color:var(--tinte);font-weight:500;font-size:14px;margin-right:8px}
+mark{background:#fde9b0;color:inherit;border-radius:2px}
+.zeile{display:flex;justify-content:space-between;gap:12px 24px;align-items:flex-start;flex-wrap:wrap}
+.stimmen{display:flex;height:12px;gap:2px;border-radius:4px;overflow:hidden}.stimmen i{display:block}
+.pos{display:inline-block;width:28px;height:20px;border-radius:4px;vertical-align:middle}
+.legende{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--zweit)}
+.abst{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:8px;border-radius:8px}.abst:hover{background:var(--stufe)}.abst[aria-pressed=true]{background:var(--stufe);box-shadow:inset 0 0 0 1px var(--linie)}.abst .d{color:var(--leise);font-size:13px}.abst .p{display:flex;gap:2px}
+.abkopf{display:grid;grid-template-columns:76px 1fr auto;gap:12px;padding:0 8px 4px;color:var(--leise);font-size:12px}.abkopf .p{display:flex;gap:2px}.abkopf .p span{width:28px;text-align:center}
+dialog{border:0;border-radius:16px;padding:0;width:min(860px,94vw);max-height:90vh;color:var(--tinte);box-shadow:0 8px 24px rgba(0,0,0,.12)}dialog::backdrop{background:rgba(23,23,23,.4)}
+.dk{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--linie);padding:20px 24px;display:flex;justify-content:space-between;gap:16px;z-index:1}.dk h2{font-size:20px;line-height:26px;font-weight:500;margin:0 0 2px}
+.di{padding:16px 24px 32px}.di .zahlen{margin:8px 0 24px}.di .zahlen>div{padding:12px 16px}.rede p{max-width:68ch;margin:12px 0;font-size:15px;line-height:24px}.rede .kom{color:var(--leise);font-size:13px;line-height:20px;padding-left:16px;border-left:2px solid var(--linie)}
+.thema{display:inline-block;background:var(--stufe);border-radius:6px;padding:2px 8px;font-size:12px;margin:0 6px 4px 0}
+#tip{position:fixed;pointer-events:none;background:var(--tinte);color:#fff;border-radius:8px;padding:8px 12px;font-size:13px;line-height:18px;max-width:320px;z-index:99;display:none;white-space:pre-line}
+svg text{font:12px "Plenum Sans","Segoe UI",sans-serif;fill:var(--leise)}svg .t{fill:var(--tinte)}
+#laden{padding:80px 0;color:var(--leise)}a{color:var(--akzent)}
+.prosa{max-width:74ch}.prosa ul{padding-left:20px;margin:12px 0 24px}.prosa li{margin:8px 0}.prosa b{font-weight:500}
+details summary{cursor:pointer}details.sitz{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:14px 20px;margin-bottom:8px}
+@media(max-width:1180px){.s7,.s8,.s5,.s4,.s6{grid-column:span 12}.zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){body{display:block}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--linie);padding:12px 16px;display:block}nav{display:flex;overflow-x:auto;gap:4px;margin-top:8px}nav>div{display:flex;gap:4px}nav h2,.stand,nav svg{display:none}nav button{width:auto;white-space:nowrap}
+.leiste{position:static;padding:12px 16px;justify-content:flex-start}main{padding:24px 16px}.k{padding:16px}h1{font-size:24px;line-height:30px}.woerter{grid-template-columns:repeat(2,minmax(0,1fr))}.reihe{--b:42%!important}.di,.dk{padding-left:16px;padding-right:16px}.zahlen{gap:8px}.zahlen b{font-size:22px;line-height:28px}.zahlen>div{padding:12px}.abst,.abkopf{grid-template-columns:minmax(0,1fr) auto}.abst .d,.abkopf .d{display:none}.pos,.abkopf .p span{width:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside><div class="marke"><svg viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 14a11 11 0 0 1 22 0M7 14a6 6 0 0 1 12 0"/><circle cx="13" cy="14" r=".6" fill="currentColor"/></svg>Plenum 2026</div><nav id="nav" aria-label="Ansichten"></nav><p class="stand" id="stand"></p></aside>
+<div><div class="leiste" id="leiste" hidden><div class="g"><span>Regierung</span><span class="schalter" role="group" aria-label="Regierungsmitglieder zählen"><button data-reg="getrennt">Eigene Gruppe</button><button data-reg="partei">Bei ihrer Partei</button></span></div><div class="g"><label for="von">Zeitraum</label><select id="von"></select><label for="bis">bis</label><select id="bis"></select></div></div>
+<main id="main"><div id="laden">Protokolle werden geladen …</div></main></div>
+<dialog id="dlg" aria-label="Details"></dialog><div id="tip"></div>
+<script id="paket" type="application/octet-stream">%%DATEN%%</script>
+<script>
+"use strict";
+{   // eigener Block, damit Namen wie "top" nicht mit dem Browserfenster kollidieren
+let D,B,N,V,vonM,bisM,Q=[],ansicht="ueberblick",PW;
+const $=s=>document.querySelector(s),main=$("#main");
+const FARBE=["#2b2b2b","#c8102e","#4f9e3f","#a8327f","#1a86c8","#8a7440","#a1a1aa","#a1a1aa"];
+const FR=[0,4,1,2,3],SAAL=[3,1,2,0,4,6],SITZE={0:208,4:152,1:120,2:85,3:64};     // Sitze: Wahlergebnis 2025. SAAL: Sitzordnung von links
+const WER=["Die Union","Die SPD","Die Grünen","Die Linke","Die AfD","Die Regierung"],WEM=["der Union","der SPD","den Grünen","der Linken","der AfD","der Regierung"];
+const verb=(g,einzahl,mehrzahl)=>g==2?mehrzahl:einzahl;
+const AK="#17645c",GR="#c9ccd1",MON=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],MONAT=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const S={thema:0,gruppe:4,matrix:1,rel:false,such:"KI, Rente, Migration",modus:"anfang",syn:true,sg:"",st:"",sort:[3,-1],pf:"",pg:"",reg:"getrennt",abst:null,vf:"",deut:-1,kg:"",zeig:30};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f0=n=>Math.round(n).toLocaleString("de-DE"),f1=n=>n.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
+const pz=x=>f1(100*x)+" %",dat=d=>d.split("-").reverse().join("."),G=g=>D.gruppen[g];
+const summe=(a,f)=>{let s=0;for(const x of a)s+=f(x);return s},plus=(m,k,v=1)=>m.set(k,(m.get(k)||0)+v);
+const top=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n),groesste=(l,f)=>l.reduce((a,b)=>f(b)>f(a)?b:a);
+const punkt=g=>`<span class="punkt" style="background:${FARBE[g]}"></span>`,pers=p=>D.personen[p];
+const pg=p=>S.reg=="partei"&&pers(p)[1]==5?pers(p)[3]:pers(p)[1];
+const gruppen=()=>S.reg=="partei"?FR:[...FR,5];
+const quelle=(t="")=>`<p class="fuss">${t?t+" ":""}Quelle: Plenarprotokolle 21/${N[0][0]} bis 21/${N[N.length-1][0]}, eigene Auswertung</p>`;
+const kopf=(t,u)=>`<h1>${t}</h1><p class="unter">${u}</p>`;
+const karte=(s,t,u,inhalt,q="")=>`<section class="k s${s}"><h3>${t}</h3><p class="hin">${u}</p>${inhalt}${quelle(q)}</section>`;
+const zahlen=l=>`<div class="zahlen" style="--n:${l.length}">${l.map(([v,t,z])=>`<div><span>${t}</span><b>${v}</b>${z?`<small>${z}</small>`:""}</div>`).join("")}</div>`;
+const ICON={ueberblick:'<path d="M3 3v18h18M7 15l4-4 3 3 6-7"/>',themen:'<path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/>',ki:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',fraktionen:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15a7 7 0 0 1 4 6"/>',abstimmungen:'<path d="m9 11 3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',suche:'<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/>',zurufe:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',personen:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',sitzungen:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',methode:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'};
+
+/* ---------- Bausteine ---------- */
+function balken(z,o={}){const mx=o.max||Math.max(...z.map(x=>Math.max(x.v,x.marke||0)),1e-9);
+ return `<div style="--b:${o.b||190}px">`+z.map(x=>{const tag=x.attr?"button":"div";
+ return `<${tag} class="reihe" ${x.attr||""} data-tip="${esc(x.tip||x.n+": "+x.t)}"><span class="n">${x.g!=null?punkt(x.g):""}${esc(x.n)}</span><span class="bahn"><i style="width:${100*x.v/mx}%;background:${x.farbe||GR}"></i>${x.marke!=null?`<u style="left:${100*x.marke/mx}%"></u>`:""}</span><span class="z">${x.t}</span></${tag}>`}).join("")+"</div>"}
+// Rangliste: Der erste Balken trägt die Aussage, der Rest ist Kontext
+const rang=(z,o)=>balken(z.map((x,i)=>({...x,farbe:i?GR:AK})),o);
+function linien(x,reihen,o={}){const W=o.w||760,H=o.h||260,l=44,r=o.r||110,t=12,u=26,mx=Math.max(...reihen.flatMap(q=>q.w.filter(v=>v!=null)),1e-9)*1.08;
+ const X=i=>x.length<2?l+(W-l-r)/2:l+i*(W-l-r)/(x.length-1),Y=v=>t+(1-v/mx)*(H-t-u),f=o.f||f1;let s="";
+ const roh=mx/4,zp=10**Math.floor(Math.log10(roh)),st=[1,2,5,10].map(k=>k*zp).find(k=>k>=roh)||roh;
+ for(let v=0;v<=mx;v+=st)s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?"#efeff1":"#c9ccd1"}"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${f(v)}</text>`;
+ x.forEach((n,i)=>s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${esc(n)}</text>`);const enden=[];
+ for(const q of reihen){let d="",neu=true,le=-1;q.w.forEach((v,i)=>{if(v==null){neu=true;return}d+=(neu?"M":"L")+X(i).toFixed(1)+" "+Y(v).toFixed(1);neu=false;le=i});
+  if(le<0)continue;s+=`<path d="${d}" fill="none" stroke="${q.farbe}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(le)}" cy="${Y(q.w[le])}" r="4" fill="${q.farbe}" stroke="#fff" stroke-width="2"/>`;enden.push({y:Y(q.w[le]),q})}
+ enden.sort((a,b)=>a.y-b.y);for(let i=1;i<enden.length;i++)enden[i].y=Math.max(enden[i].y,enden[i-1].y+16);
+ const ueber=enden.length?Math.max(0,enden[enden.length-1].y-(H-u)):0;
+ if(reihen.length>1)enden.forEach(e=>s+=`<circle cx="${W-r+14}" cy="${e.y-ueber}" r="4" fill="${e.q.farbe}"/><text class="t" x="${W-r+24}" y="${e.y-ueber+4}">${esc(e.q.n)}</text>`);
+ const br=(W-l-r)/Math.max(1,x.length-1);
+ x.forEach((n,i)=>s+=`<rect x="${X(i)-br/2}" y="${t}" width="${br}" height="${H-t-u}" fill="transparent" data-tip="${esc(n+"\n"+[...reihen].filter(q=>q.w[i]!=null).sort((a,b)=>b.w[i]-a.w[i]).map(q=>q.n+": "+f(q.w[i])).join("\n"))}"/>`);
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(o.titel||"Verlauf")}">${s}</svg>`}
+// Halbrund: Punkte wie Sitze im Saal, spaltenweise von links nach rechts gefüllt
+const SITZPLAN={};
+function sitzplan(n){if(SITZPLAN[n])return SITZPLAN[n];const R=[];for(let r=108;r<=250;r+=14.2)R.push(r);const ges=summe(R,r=>r),z=R.map(r=>Math.floor(n*r/ges));let rest=n-summe(z,x=>x);for(let i=R.length-1;rest>0;i=(i||R.length)-1,rest--)z[i]++;
+ const p=[];R.forEach((r,i)=>{for(let k=0;k<z[i];k++){const a=z[i]<2?.5:k/(z[i]-1);p.push([a,270-r*Math.cos(Math.PI*a),262-r*Math.sin(Math.PI*a)])}});return SITZPLAN[n]=p.sort((a,b)=>a[0]-b[0])}
+// gruppen: [{n,farben:[farbe je Sitz],tip,name}]
+function halbrund(teile,mitte,unter){const n=summe(teile,t=>t.farben.length),p=sitzplan(n);let i=0,s="",schrift="";
+ for(const t of teile){const von=i;s+=`<g data-tip="${esc(t.tip)}">`;for(const f of t.farben){const[,x,y]=p[i++];s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${f}"/>`}s+="</g>";
+  if(t.farben.length>12){const a=Math.PI*(von+i)/2/n,x=270-268*Math.cos(a),y=262-268*Math.sin(a);schrift+=`<text class="t" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${a<1.2?"end":a>1.94?"start":"middle"}">${esc(t.name)}</text>`}}
+ return `<svg viewBox="-62 -22 664 296" width="100%" style="max-width:680px;display:block;margin:auto" role="img" aria-label="${esc(mitte+" "+unter)}">${s}${schrift}<text class="t" x="270" y="232" text-anchor="middle" style="font-size:34px;font-weight:500">${mitte}</text><text x="270" y="256" text-anchor="middle" style="font-size:13px">${unter}</text></svg>`}
+function csv(name,kopf,zeilen){const q=v=>{v=String(v);if(/^[=+@\t]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff"+[kopf,...zeilen].map(z=>z.map(q).join(";")).join("\r\n")],{type:"text/csv"}));a.download=name+".csv";a.click()}
+const ton=v=>{const a=[243,245,245],b=[23,100,92];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*v)).join()})`};
+const zelle=(v,mx,t,tip)=>`<td data-tip="${esc(tip)}" style="background:${ton(v/mx)};color:${v/mx>.6?"#fff":"#171717"}">${t}</td>`;
+const knoepfe=(l,akt,name)=>`<div class="wahl">${l.map(([v,t])=>`<button data-${name}="${v}" aria-pressed="${v==akt}">${t}</button>`).join("")}</div>`;
+const woerter=(l,n)=>l.slice(0,n).map(([w,,z])=>`<button class="wort" data-wort="${esc(w)}">${esc(w)}<small>${z}</small></button>`).join("")||"<span class='hin'>keine auffälligen Wörter</span>";
+const kurz=(t,n)=>{const x=t[1]||t[0]+" (Titel im Protokoll nicht ausgezeichnet)";return x.length>n?x.slice(0,n).replace(/\s\S*$/,"")+" …":x};
+const anriss=(t,n)=>esc(t.slice(0,n).replace(/\n/g," ").replace(/\s\S*$/,""))+" …";
+
+/* ---------- Auswahl ---------- */
+function filtern(){const drin=new Uint8Array(D.b.length);B=[];D.b.forEach((b,i)=>{b.g=pg(b[2]);if(b.m>=vonM&&b.m<=bisM){B.push(b);drin[i]=1}});
+ const m=s=>+D.sitzungen[s][1].slice(5,7);D.R=D.r.filter(r=>drin[r[0]]);D.K=D.ki.filter(k=>drin[k[0]]);N=D.sitzungen.filter((s,i)=>m(i)>=vonM&&m(i)<=bisM);V=D.abst.filter(a=>m(a[0])>=vonM&&m(a[0])<=bisM);
+ document.querySelectorAll("[data-reg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.reg==S.reg))}
+const monate=()=>[...new Set(N.map(x=>+x[1].slice(5,7)))].sort((a,b)=>a-b),mn=ms=>ms.map(m=>MON[m-1]);
+const rede=b=>b[4]&1,muendlich=b=>!(b[4]&2);
+
+/* ---------- Abstimmungen ---------- */
+const POS=["dafür","dagegen","enthalten"],PF=["#17645c","#c25e12","#c9ccd1"];
+// Stimmen zum Vorhaben: Bei Empfehlungen auf Ablehnung bedeutet Ja ein Nein zum Antrag
+const lager=a=>a[4]&1?[a[6][1],a[6][0],a[6][2]]:a[6];
+function auszaehlung(a){if(a.z)return a.z;const z=D.gruppen.map(()=>[0,0,0]);lager(a).forEach((l,k)=>{for(const p of l)z[pers(p)[1]][k]++});return a.z=z}
+const haltung=(a,g)=>{const z=auszaehlung(a)[g];return z[0]+z[1]+z[2]?z.indexOf(Math.max(...z)):-1};
+const posi=k=>k<0?`<span class="pos" style="border:1px solid var(--linie)"></span>`:`<span class="pos" style="background:${PF[k]}"></span>`;
+const abzeile=(a,akt)=>`<button class="abst" data-abst="${a.i}" aria-pressed="${!!akt}"><span class="d">${dat(D.sitzungen[a[0]][1])}</span><span>${esc(a[1])}<br><span class="d">${a[2]=="übergreifend"?"fraktionsübergreifend":"von: "+esc(a[2])}</span></span><span class="p">${FR.map(g=>{const k=haltung(a,g);return posi(k).replace("<span",`<span data-tip="${esc(`${G(g)}: ${k<0?"keine Stimmen":`überwiegend ${POS[k]}`}\n${auszaehlung(a)[g].map((n,i)=>`${POS[i]} ${n}`).join(", ")}`)}"`)}).join("")}</span></button>`;
+const abkopf=`<div class="abkopf"><span class="d">Datum</span><span>Vorhaben</span><span class="p">${["Uni","AfD","SPD","Grü","Lin"].map(n=>`<span>${n}</span>`).join("")}</span></div>`;
+const ablegende=`<div class="legende" style="margin-bottom:12px">${POS.map((n,i)=>`<span><span class="punkt" style="background:${PF[i]}"></span>${n}</span>`).join("")}</div>`;
+
+/* ---------- Ansichten ---------- */
+const A={};
+A.ueberblick=["Überblick",()=>{
+ const w={},ms=monate();for(const b of B)if(muendlich(b))w[b.g]=(w[b.g]||0)+b[6];const fs=summe(FR,g=>w[g]||0),anteil=g=>(w[g]||0)/fs,sitz=g=>SITZE[g]/629;
+ const alle=summe(B,b=>b[6]),th=D.themen.map((_,i)=>summe(B.filter(b=>b[7].includes(i)),b=>b[6])),jm={},mt=D.themen.map(()=>({}));
+ for(const b of B){jm[b.m]=(jm[b.m]||0)+b[6];for(const t of b[7])mt[t][b.m]=(mt[t][b.m]||0)+b[6]}
+ const ord=D.themen.map((_,i)=>i).sort((a,b)=>th[b]-th[a]),z=ord.flatMap(i=>ms.map(m=>[i,m,(mt[i][m]||0)/jm[m]])),hoch=groesste(z,x=>x[2]);
+ const ab=FR.map(g=>[g,anteil(g)-sitz(g)]),mehr=groesste(ab,x=>x[1]),weniger=groesste(ab,x=>-x[1]);
+ const punkte=SAAL.filter(g=>SITZE[g]).map(g=>({name:G(g),farben:Array(Math.max(0,Math.round(630*anteil(g)))).fill(FARBE[g]),tip:`${G(g)}\n${pz(anteil(g))} der Wörter\n${pz(sitz(g))} der Sitze`}));
+ return kopf(`${esc(D.themen[ord[0]])} ist das meistbesprochene Thema im Plenum`,`${N.length} Sitzungen vom ${dat(N[0][1])} bis ${dat(N[N.length-1][1])}. Danach folgen ${esc(D.themen[ord[1]])} und ${esc(D.themen[ord[2]])}.`)+
+ zahlen([[f0(summe(N,s=>s[4])/60),"Stunden im Plenum",`in ${N.length} Sitzungen`],[f0(B.filter(rede).length),"Reden und Wortmeldungen",`von ${f0(new Set(B.map(b=>b[2])).size)} Personen`],[f0(D.R.filter(r=>r[1]==1).length),"Zurufe",`${f1(D.R.filter(r=>r[1]==1).length/alle*1e4)} je 10.000 Wörter`],[f0(V.length),"namentliche Abstimmungen",`${f0(alle)} Wörter insgesamt`]])+
+ `<div class="raster">`+karte(7,`${WER[mehr[0]]} ${verb(mehr[0],"redet","reden")} mehr, als ihrem Sitzanteil entspricht, ${WER[weniger[0]].replace("Die","die")} weniger`,`630 Punkte, verteilt nach gesprochenen Wörtern statt nach Sitzen${S.reg=="partei"?"":", ohne Regierungsmitglieder"}`,halbrund(punkte,f0(fs),"Wörter der fünf Fraktionen"),"Sitzordnung vereinfacht.")+
+ karte(5,`${WER[mehr[0]]} ${verb(mehr[0],"liegt","liegen")} ${f1(100*mehr[1])} Prozentpunkte über dem Sitzanteil`,"Balken: Anteil an den Wörtern. Strich: Anteil an den Sitzen nach der Wahl 2025",balken(FR.map(g=>({n:G(g),g,v:anteil(g),t:pz(anteil(g)),marke:sitz(g),farbe:FARBE[g],attr:`data-gruppe="${g}"`,tip:`${G(g)}\nWörter: ${pz(anteil(g))}\nSitze: ${pz(sitz(g))}`})),{b:100})+(S.reg=="partei"?"":`<p class="hin" style="margin:16px 0 0">Dazu kommen ${f0(w[5]||0)} Wörter der Regierung. Oben lassen sie sich Union und SPD zurechnen.</p>`))+
+ karte(12,`${esc(D.themen[hoch[0]])} erreicht im ${MONAT[hoch[1]-1]} mit ${pz(hoch[2])} den höchsten Monatswert`,"Anteil des Themas an allen Wörtern des Monats in Prozent. Ein Beitrag kann bis zu drei Themen haben",`<div class="roll"><table class="waerme"><thead><tr><th></th>${ms.map(m=>`<th>${MON[m-1]}</th>`).join("")}<th>Zeitraum</th></tr></thead><tbody>${ord.map(i=>`<tr><th><button data-thema="${i}">${esc(D.themen[i])}</button></th>${ms.map(m=>{const v=(mt[i][m]||0)/jm[m];return zelle(v,hoch[2],f0(100*v),`${D.themen[i]}, ${MONAT[m-1]}\n${pz(v)}`)}).join("")}<td>${f1(100*th[i]/alle)}</td></tr>`).join("")}</tbody></table></div>`)+`</div>`}];
+
+A.themen=["Themen",()=>{
+ const t=S.thema,T=B.filter(b=>b[7].includes(t)),ms=monate(),gw={},tw={},gm={},tm={},gr=gruppen();
+ for(const b of B){gw[b.g]=(gw[b.g]||0)+b[6];const k=b.g+"_"+b.m;gm[k]=(gm[k]||0)+b[6]}for(const b of T){tw[b.g]=(tw[b.g]||0)+b[6];const k=b.g+"_"+b.m;tm[k]=(tm[k]||0)+b[6]}
+ const alle=summe(B,b=>b[6]),wt=summe(T,b=>b[6]),pp=new Map,db=new Map;for(const b of T){plus(pp,b[2],b[6]);plus(db,b[0]+"_"+b[1],b[6])}
+ const zr=D.R.filter(x=>x[1]==1&&D.b[x[0]][7].includes(t)).length/(wt||1)*1e4,zg=D.R.filter(x=>x[1]==1).length/alle*1e4,an=g=>(tw[g]||0)/(gw[g]||1);
+ const hi=groesste(FR,an),lo=groesste(FR,g=>-an(g)),W=V.filter(a=>a[3]==t),wer=top(pp,10);
+ return kopf(`${WER[hi]} ${verb(hi,"spricht","sprechen")} am häufigsten über ${esc(D.themen[t])}`,`${pz(an(hi))} ${verb(hi,"ihrer","ihrer")} Wörter entfallen auf das Thema, bei ${WEM[lo]} sind es ${pz(an(lo))}.`)+
+ knoepfe(D.themen.map((n,i)=>[i,esc(n)]),t,"thema")+
+ zahlen([[f0(T.length),"Beiträge",`von ${f0(pp.size)} Personen`],[pz(wt/alle),"Anteil an allen Wörtern","im gewählten Zeitraum"],[f1(zr),"Zurufe je 10.000 Wörter",`alle Themen: ${f1(zg)}`],[f0(W.length),"namentliche Abstimmungen","zu diesem Thema"]])+
+ `<div class="raster">`+karte(8,"So verläuft das Interesse der Fraktionen","Anteil des Themas an den Wörtern der Fraktion je Monat",linien(mn(ms),FR.map(g=>({n:G(g),farbe:FARBE[g],w:ms.map(m=>gm[g+"_"+m]?100*(tm[g+"_"+m]||0)/gm[g+"_"+m]:null)})),{f:v=>(v%1?f1(v):f0(v))+" %"}))+
+ karte(4,`${WER[hi]} ${verb(hi,"setzt","setzen")} den stärksten Schwerpunkt`,"Anteil des Themas an allen Wörtern der Gruppe",balken(gr.map(g=>({n:G(g),g,v:an(g),t:pz(an(g)),farbe:FARBE[g]})),{b:104}))+
+ karte(12,"Mit diesen Wörtern fallen die Fraktionen beim Thema auf","Substantive, die eine Fraktion hier deutlich häufiger benutzt als die übrigen, mit Häufigkeit. Berechnet über das ganze Jahr. Ein Klick startet die Suche",`<div class="woerter">${FR.map(g=>`<div><h4>${punkt(g)}${G(g)}</h4>${woerter(D.typischThema[S.reg][t][G(g)],8)}</div>`).join("")}</div>`,"Verfahren: Log-Odds, mindestens drei Personen je Wort.")+
+ (W.length?`<section class="k s12"><h3>So haben die Fraktionen dazu abgestimmt</h3><p class="hin">Mehrheit der Fraktion zum Vorhaben selbst, unabhängig von der Form der Abstimmung</p>${ablegende}${abkopf}${W.map(a=>abzeile(a)).join("")}${quelle()}</section>`:"")+
+ (wer.length?karte(5,`${esc(pers(wer[0][0])[0])} spricht am meisten dazu`,"Wörter in Beiträgen zum Thema",rang(wer.map(([p,v])=>({n:pers(p)[0],g:pg(p),v,t:f0(v),attr:`data-person="${p}"`})),{b:210})):"")+
+ `<section class="k s7"><div class="zeile"><h3>Die größten Debatten zum Thema</h3><button class="neben" data-los="themasuche">Alle Beiträge ansehen</button></div><p class="hin">Tagesordnungspunkte nach Wörtern in Beiträgen zum Thema</p><table><tbody>${top(db,8).map(([k,v])=>{const[s,o]=k.split("_").map(Number),q=D.sitzungen[s];return `<tr><td class="nw" style="color:var(--leise)">${dat(q[1])}</td><td><button class="wort" style="white-space:normal" data-top="${s}_${o}">${esc(kurz(q[5][o],120))}</button></td><td class="z">${f0(v)}</td></tr>`}).join("")}</tbody></table>${quelle()}</section>
+ <section class="k s12"><details><summary>Mit diesen Begriffen wird das Thema erkannt</summary><p class="hin" style="margin-top:12px">${D.begriffe[t].map(esc).join(", ")}</p><p class="fuss">Die Liste steht in einstellungen/themen.toml und lässt sich dort ändern.</p></details></section></div>`}];
+
+A.ki=["KI im Plenum",()=>{
+ const K=D.K,ms=monate(),gr=gruppen(),dn=D.deutungen.map(x=>x[0]),n={},m={},wm={};
+ for(const k of K){const b=D.b[k[0]];n[b.g]=(n[b.g]||0)+1;for(const d of k[1])m[b.g+"_"+d]=(m[b.g+"_"+d]||0)+1}for(const b of B)wm[b.g+"_"+b.m]=(wm[b.g+"_"+b.m]||0)+b[6];
+ const ges=dn.map((_,d)=>K.filter(k=>k[1].includes(d)).length),ord=dn.map((_,i)=>i).sort((a,b)=>ges[b]-ges[a]),an=(g,d)=>(m[g+"_"+d]||0)/(n[g]||1);
+ if(!K.length)return kopf("Im gewählten Zeitraum fällt KI nicht","Bitte einen längeren Zeitraum wählen.");
+ const zz=gr.filter(g=>n[g]>=20).flatMap(g=>ord.map(d=>[g,d,an(g,d)-ges[d]/K.length])),auf=zz.length?groesste(zz,x=>x[2]):null,mx=Math.max(...gr.flatMap(g=>ord.map(d=>an(g,d))));
+ const jm=ms.map(x=>K.filter(k=>D.b[k[0]].m==x).length/summe(B.filter(b=>b.m==x),b=>b[6])*1e5),pk=jm.indexOf(Math.max(...jm)),L=K.filter(k=>(S.deut<0||k[1].includes(S.deut))&&(S.kg===""||D.b[k[0]].g==S.kg));
+ const wmg=g=>summe(B.filter(b=>b.g==g),b=>b[6]),dichte=gr.map(g=>[g,(n[g]||0)/wmg(g)*1e5]),dh=groesste(dichte,x=>x[1]),kt=D.themen.indexOf("Künstliche Intelligenz");
+ return kopf(`Über KI spricht das Plenum vor allem als Frage von ${esc(dn[ord[0]])}`,`${f0(100*ges[ord[0]]/K.length)} % der ${f0(K.length)} Passagen stehen in diesem Zusammenhang. ${auf?`Am stärksten weicht ${WER[auf[0]].replace("Die","die").replace("die Grünen","die Fraktion der Grünen")} ab: Bei ${verb(auf[0],"ihr","ihr")} geht es zu ${f0(100*an(auf[0],auf[1]))} % um ${esc(dn[auf[1]])}, im Schnitt aller zu ${f0(100*ges[auf[1]]/K.length)} %.`:""}`)+
+ `<div class="raster">`+karte(12,auf?`${WER[auf[0]]} ${verb(auf[0],"betont","betonen")} ${esc(dn[auf[1]])} stärker als alle anderen`:"In welchem Zusammenhang die Gruppen über KI sprechen","Anteil der KI-Passagen einer Gruppe, in denen der Zusammenhang vorkommt, in Prozent. Mehrere Zusammenhänge je Passage sind möglich",
+ `<div class="roll"><table class="waerme gross"><thead><tr><th></th>${gr.map(g=>`<th>${punkt(g)}${G(g)}<br>${n[g]||0} Passagen</th>`).join("")}<th>Alle<br>${K.length} Passagen</th></tr></thead><tbody>${ord.map(d=>`<tr><th><button data-deut="${d}">${esc(dn[d])}</button></th>${gr.map(g=>zelle(an(g,d),mx,f0(100*an(g,d)),`${G(g)}, ${dn[d]}\n${m[g+"_"+d]||0} von ${n[g]||0} Passagen`)).join("")}<td>${f0(100*ges[d]/K.length)}</td></tr>`).join("")}</tbody></table></div>`,`Passage: Satz mit KI-Bezug und je ein Nachbarsatz. ${f0(K.filter(k=>!k[1].length).length)} Passagen ohne erkannten Zusammenhang sind mitgezählt. Kleine Gruppen schwanken stark, die Zuordnung ist noch nicht von Hand geprüft.`)+
+ karte(8,`Im ${MONAT[ms[pk]-1]} war KI am häufigsten Thema`,"Passagen mit KI-Bezug je 100.000 Wörter, alle Gruppen",linien(mn(ms),[{n:"KI",farbe:AK,w:jm}],{r:20,f:f0}))+
+ karte(4,`${WER[dh[0]]} ${verb(dh[0],"spricht","sprechen")} am häufigsten über KI`,"Passagen je 100.000 Wörter der Gruppe",balken(dichte.map(([g,v])=>({n:G(g),g,v,t:f0(v),farbe:FARBE[g]})),{b:104}))+
+ (kt>=0?karte(12,"So unterscheiden sich die Fraktionen in der Wortwahl","Auffällige Substantive in Beiträgen, die KI zum Thema haben. Berechnet über das ganze Jahr",`<div class="woerter">${FR.map(g=>`<div><h4>${punkt(g)}${G(g)}</h4>${woerter(D.typischThema[S.reg][kt][G(g)],8)}</div>`).join("")}</div>`,"Verfahren: Log-Odds, mindestens drei Personen je Wort."):"")+
+ `<section class="k s12"><div class="zeile"><h3>${f0(L.length)} Passagen im Wortlaut</h3><div class="g" style="display:flex;gap:8px;flex-wrap:wrap"><select id="deut" aria-label="Zusammenhang"><option value="-1">Alle Zusammenhänge</option>${dn.map((x,i)=>`<option value="${i}" ${S.deut==i?"selected":""}>${esc(x)}</option>`).join("")}</select><select id="kg" aria-label="Gruppe"><option value="">Alle Gruppen</option>${gr.map(g=>`<option value="${g}" ${S.kg===String(g)?"selected":""}>${G(g)}</option>`).join("")}</select></div></div>${[...L].reverse().slice(0,25).map(k=>zeile(D.b[k[0]],markiere(k[2],kiMuster()))).join("")}${L.length>25?`<p class="fuss">Angezeigt werden die neuesten 25.</p>`:""}</section></div>`}];
+
+function kennzahlen(g){const E=B.filter(b=>b.g==g),w=summe(E,b=>b[6]);let rein=0,raus=0,bRein=0;
+ for(const r of D.R){const zu=D.b[r[0]].g;if(r[1]==1){if(zu==g&&r[2]!=g)rein++;if(r[2]==g&&zu!=g)raus++}if(r[1]==0&&zu==g&&r[2]!=g)bRein++}
+ const lang=E.filter(b=>rede(b)&&b[6]>150);
+ return{E,w,reden:E.filter(rede).length,personen:new Set(E.map(b=>b[2])).size,mittel:lang.length?summe(lang,b=>b[6])/lang.length:0,rein,raus,bRein,reinRel:rein/(w||1)*1e4}}
+A.fraktionen=["Fraktionen",()=>{
+ const gr=gruppen();if(!gr.includes(S.gruppe))S.gruppe=4;const g=S.gruppe,K={};for(const x of gr)K[x]=kennzahlen(x);const k=K[g],alle=summe(B,b=>b[6]),ms=monate();
+ const pro=D.themen.map((n,i)=>{const a=summe(k.E.filter(b=>b[7].includes(i)),b=>b[6])/k.w,rest=summe(B.filter(b=>b.g!=g&&b[7].includes(i)),b=>b[6])/(alle-k.w);return{n,i,a,rest,d:a-rest}}).sort((a,b)=>b.d-a.d),md=Math.max(...pro.map(p=>Math.abs(p.d))),letzt=pro[pro.length-1];
+ const pp=new Map;for(const b of k.E)plus(pp,b[2],b[6]);const wer=top(pp,10),gm={};for(const b of B)if(muendlich(b))gm[b.m]=(gm[b.m]||0)+b[6];
+ const an=ms.map(m=>100*summe(k.E.filter(b=>b.m==m&&muendlich(b)),b=>b[6])/gm[m]),laut=groesste(FR,x=>K[x].raus);
+ const sp=[["Reden","reden",f0],["Personen","personen",f0],["Wörter","w",f0],["Wörter je Rede","mittel",f0],["Zurufe abgegeben","raus",f0],["Zurufe erhalten","rein",f0],["erhalten je 10.000 Wörter","reinRel",f1],["Beifall von anderen","bRein",f0]];
+ return kopf(`${WER[g]} ${verb(g,"spricht","sprechen")} deutlich mehr über ${esc(pro[0].n)} als die anderen`,`${pz(pro[0].a)} ihrer Wörter entfallen darauf, bei allen übrigen sind es ${pz(pro[0].rest)}. Am weitesten zurück ${verb(g,"liegt","liegen")} ${verb(g,"sie","sie")} bei ${esc(letzt.n)}.`)+knoepfe(gr.map(x=>[x,punkt(x)+G(x)]),g,"gruppe")+
+ `<div class="raster" style="margin-top:0">`+karte(7,`Der größte Schwerpunkt liegt ${f1(100*pro[0].d)} Prozentpunkte über dem Rest`,"Abweichung vom Themenanteil aller übrigen in Prozentpunkten",pro.map(p=>`<button class="reihe" style="--b:230px" data-thema="${p.i}" data-tip="${esc(`${p.n}\n${G(g)}: ${pz(p.a)}\nalle übrigen: ${pz(p.rest)}`)}"><span class="n">${esc(p.n)}</span><span class="bahn"><i style="left:${p.d<0?50+50*p.d/md:50}%;width:${50*Math.abs(p.d)/md}%;background:${p.d<0?GR:FARBE[g]};border-radius:${p.d<0?"4px 0 0 4px":"0 4px 4px 0"}"></i><u style="left:50%;width:1px;box-shadow:none;background:#a1a1aa"></u></span><span class="z">${Math.abs(p.d)<.0005?"":p.d>0?"+":"−"}${f1(Math.abs(100*p.d))}</span></button>`).join(""))+
+ `<div class="s5" style="display:grid;gap:16px;align-content:start">${karte(0,"Diese Wörter fallen hier auffällig oft","Substantive mit Häufigkeit, berechnet über das ganze Jahr",`<div class="wolke">${woerter(D.typisch[S.reg][G(g)]||[],24)}</div>`,"Verfahren: Log-Odds, mindestens acht Personen je Wort.")}</div>`+
+ karte(5,`${esc(pers(wer[0][0])[0])} hat den größten Redeanteil`,"Gesprochene Wörter",rang(wer.map(([p,v])=>({n:pers(p)[0],v,t:f0(v),attr:`data-person="${p}"`})),{b:200}))+
+ karte(7,`Im Schnitt ${f0(summe(an,x=>x)/an.length)} % der Wörter je Monat`,"Anteil an allen Wörtern im Plenum",linien(mn(ms),[{n:G(g),farbe:FARBE[g],w:an}],{w:640,r:20,f:v=>f0(v)+" %"}))+
+ `<section class="k s12"><div class="zeile"><h3>${WER[laut]} ${verb(laut,"ruft","rufen")} am häufigsten dazwischen</h3><button class="neben" data-los="csvfrak">Als CSV speichern</button></div><p class="hin">Alle Gruppen im Vergleich. Zurufe zählen nur zwischen verschiedenen Gruppen</p><div class="roll"><table><thead><tr><th></th>${sp.map(s=>`<th class="z">${s[0]}</th>`).join("")}</tr></thead><tbody>${gr.map(x=>`<tr${x==g?' style="font-weight:500"':""}><td class="nw">${punkt(x)}${G(x)}</td>${sp.map(s=>`<td class="z">${x==5&&s[1]=="raus"?"entfällt":s[2](K[x][s[1]])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${quelle("Zurufe von Regierungsmitgliedern stehen im Protokoll unter ihrer Fraktion. Wörter je Rede: nur Reden ab 150 Wörtern.")}</section></div>`}];
+
+A.abstimmungen=["Abstimmungen",()=>{
+ if(!V.length)return kopf("In diesem Zeitraum gab es keine namentliche Abstimmung","Bitte einen längeren Zeitraum wählen.");
+ let a=V.find(x=>x.i==S.abst)||groesste(V,x=>-Math.abs(x[6][0].length-x[6][1].length)); /* Start: die knappste */ S.abst=a.i;const z=auszaehlung(a),L=lager(a),ges=L.map(l=>l.length),durch=ges[0]>ges[1];
+ const paar=(x,y)=>{const l=V.filter(v=>!(v[4]&2)&&haltung(v,x)>=0&&haltung(v,y)>=0);return[l.filter(v=>haltung(v,x)==haltung(v,y)).length,l.length]};
+ const paare=FR.flatMap((x,i)=>FR.slice(i+1).map(y=>[x,y,...paar(x,y)])).filter(p=>p[3]),ohne=paare.filter(p=>!(p[0]==0&&p[1]==1)),nah=groesste(ohne,p=>p[2]/p[3]),koa=paare.find(p=>p[0]==0&&p[1]==1);
+ const abw=[];L.forEach((l,k)=>{for(const p of l){const g=pers(p)[1];if(FR.includes(g)&&haltung(a,g)!=k)abw.push([p,k])}});
+ const teile=SAAL.map(g=>({name:G(g),farben:[0,2,1].flatMap(k=>Array(z[g][k]).fill(PF[k])),tip:`${G(g)}\n${z[g].map((n,i)=>`${POS[i]} ${n}`).join("\n")}`})).filter(t=>t.farben.length);
+ const liste=V.filter(v=>S.vf===""||v[2]==S.vf).slice().reverse(),art=[...new Set(V.map(v=>v[2]))];
+ return kopf(`Abseits der Koalition stimmen ${WER[nah[0]].replace("Die","die")} und ${WER[nah[1]].replace("Die","die")} am häufigsten gleich`,`In ${nah[2]} von ${nah[3]} namentlichen Abstimmungen, also ${f0(100*nah[2]/nah[3])} %.${koa?` Union und SPD kommen auf ${koa[2]} von ${koa[3]}.`:""}`)+
+ `<div class="raster"><section class="k s6"><h3>${esc(a[1])}</h3><p class="hin">${dat(D.sitzungen[a[0]][1])}, ${a[2]=="übergreifend"?"fraktionsübergreifender Vorschlag":"Vorschlag: "+esc(a[2])}. ${durch?"Angenommen":"Abgelehnt"} mit ${ges[0]} zu ${ges[1]} Stimmen${ges[2]?`, ${ges[2]} enthalten`:""}</p>${halbrund(teile,`${ges[0]} : ${ges[1]}`,"dafür und dagegen")}<div style="margin-top:12px">${ablegende}</div>
+ <table><thead><tr><th></th>${POS.map(p=>`<th class="z">${p}</th>`).join("")}</tr></thead><tbody>${[...FR,6].filter(g=>summe(z[g],x=>x)).map(g=>`<tr><td>${punkt(g)}${G(g)}</td>${z[g].map(n=>`<td class="z">${n}</td>`).join("")}</tr>`).join("")}</tbody></table>
+ ${abw.length?`<details style="margin-top:12px"><summary>${abw.length} ${abw.length==1?"Stimme weicht":"Stimmen weichen"} von der Mehrheit der eigenen Fraktion ab</summary><p class="hin" style="margin-top:8px">${abw.map(([p,k])=>`${esc(pers(p)[0])} (${G(pers(p)[1])}, ${POS[k]})`).join("; ")}</p></details>`:""}
+ ${quelle(a[4]&1?"Abgestimmt wurde über die Empfehlung, den Antrag abzulehnen. Die Stimmen sind hier auf das Vorhaben umgerechnet: Ein Ja zur Empfehlung zählt als dagegen.":"")}</section>
+ <section class="k s6"><div class="zeile"><h3>Alle ${V.length} Abstimmungen</h3><select id="vf" aria-label="Vorschlag von"><option value="">Alle Vorschläge</option>${art.map(x=>`<option ${S.vf==x?"selected":""}>${esc(x)}</option>`).join("")}</select></div><p class="hin">Farbe: Mehrheit der Fraktion zum Vorhaben</p><div style="margin:0 -8px"><div style="overflow-y:hidden;scrollbar-gutter:stable">${abkopf}</div><div id="ablist" style="max-height:700px;overflow-y:auto;scrollbar-gutter:stable">${liste.map(v=>abzeile(v,v==a)).join("")}</div></div></section>`+
+ karte(12,"Wie oft zwei Fraktionen auf derselben Seite stehen","Anteil der Abstimmungen mit gleicher Mehrheitsposition in Prozent, gemessen am Vorhaben",`<div class="roll"><table class="waerme gross" style="max-width:760px"><thead><tr><th></th>${FR.map(g=>`<th>${punkt(g)}${G(g)}</th>`).join("")}</tr></thead><tbody>${FR.map(x=>`<tr><th>${punkt(x)}${G(x)}</th>${FR.map(y=>{if(x==y)return"<td></td>";const[n,m]=paar(x,y);return zelle(n/(m||1),1,f0(100*n/(m||1)),`${G(x)} und ${G(y)}\n${n} von ${m} gleich`)}).join("")}</tr>`).join("")}</tbody></table></div>`,`${V.filter(v=>v[4]&2).length} fraktionsübergreifende Vorschläge sind ausgenommen. Namentlich abgestimmt wird nur auf Antrag, die Auswahl steht also nicht für alle Entscheidungen.`)+`</div>`}];
+
+/* Suche */
+const HUE=["#17645c","#c25e12","#5b4bb0","#a02c5a","#6b7a1e"];
+const begriffe=t=>[...new Set(t.split(",").map(x=>x.trim()).filter(x=>x.length>1))].slice(0,5);
+const gruppeVon=t=>S.syn?D.synonyme.find(g=>g.some(x=>x.toLowerCase()==t.toLowerCase()))||[t]:[t];
+// Je Schreibweise ein Muster. In Wendungen darf das Adjektiv gebeugt sein (künstliche, künstlicher, künstlichen)
+function muster(t){return gruppeVon(t).map(x=>{const kurzwort=/^[A-ZÄÖÜ0-9]{2,4}$/.test(x),w=x.split(/\s+/);
+ const e=w.map((y,i)=>{const r=y.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return i<w.length-1&&/^\p{L}{4,}(e|er|en|em|es)$/u.test(y)?r.replace(/(e|er|en|em|es)$/,"")+"(?:e|er|en|em|es)":r}).join("\\s+");
+ const vorn=S.modus=="teil"&&!kurzwort?"":"(?<![\\p{L}\\p{N}])",hinten=S.modus=="ganz"||kurzwort?"(?![\\p{L}\\p{N}])":"";return new RegExp(vorn+e+hinten,kurzwort?"gu":"giu")})}
+A.suche=["Suche",()=>{
+ const l=begriffe(S.such),C=B.filter(b=>(S.sg===""||b.g==S.sg)&&(S.st===""||b[7].includes(+S.st))),ms=monate(),wm={},wg={};for(const b of C){wm[b.m]=(wm[b.m]||0)+b[6];wg[b.g]=(wg[b.g]||0)+b[6]}
+ const st=l.map(()=>({n:0,b:0,m:{},g:{}})),pp=new Map,mu=l.map(muster);Q=[];
+ if(l.length||S.st!=="")for(const b of C){let ges=0;mu.forEach((r,i)=>{let n=0;for(const x of r)n+=(b[8].match(x)||[]).length;if(n){const s=st[i];s.n+=n;s.b++;s.m[b.m]=(s.m[b.m]||0)+n;s.g[b.g]=(s.g[b.g]||0)+n;ges+=n}});if(ges||!l.length){Q.push([b,ges]);plus(pp,b[2],ges||b[6])}}
+ Q.sort((a,b)=>b[1]-a[1]||b[0].i-a[0].i);S.zeig=30;const gr=gruppen().filter(g=>wg[g]),rate=(i,g)=>1e4*(st[i].g[g]||0)/wg[g];
+ const meist=l.length?groesste(l.map((t,i)=>[t,i,st[i].n]),x=>x[2]):null,wer=meist&&meist[2]&&gr.length?groesste(gr,g=>rate(meist[1],g)):null;
+ let h=kopf(meist?(meist[2]?`„${esc(meist[0])}“ fällt ${f0(meist[2])} Mal${wer!=null&&gr.length>1&&wer<6?`, am dichtesten bei ${WEM[wer]}`:""}`:"Keine Treffer für diese Suche"):S.st!==""?`Alle Beiträge zu ${esc(D.themen[S.st])}`:"Alle Reden durchsuchen","Bis zu fünf Begriffe mit Komma trennen, dann werden sie verglichen.")+
+ `<form class="suche" id="sf"><input type="text" id="sq" value="${esc(S.such)}" aria-label="Suchbegriffe" placeholder="Suchbegriffe"><button class="haupt">Suchen</button>
+ <select id="sw" aria-label="Suchart">${[["anfang","Wortanfang"],["ganz","Ganzes Wort"],["teil","Auch mitten im Wort"]].map(([v,t])=>`<option value="${v}" ${S.modus==v?"selected":""}>${t}</option>`).join("")}</select>
+ <select id="sg" aria-label="Gruppe"><option value="">Alle Gruppen</option>${gruppen().map(g=>`<option value="${g}" ${S.sg===String(g)?"selected":""}>${G(g)}</option>`).join("")}</select>
+ <select id="st" aria-label="Thema"><option value="">Alle Themen</option>${D.themen.map((t,i)=>`<option value="${i}" ${S.st===String(i)?"selected":""}>${esc(t)}</option>`).join("")}</select>
+ <label style="color:var(--zweit)"><input type="checkbox" id="sy" ${S.syn?"checked":""}> Synonyme mitzählen</label></form>`;
+ if(meist&&meist[2])h+=`<div class="raster">`+karte(8,"So oft fallen die Begriffe im Jahresverlauf","Nennungen je 10.000 Wörter",linien(mn(ms),l.map((t,i)=>({n:t.length>16?t.slice(0,15)+"…":t,farbe:HUE[i],w:ms.map(m=>wm[m]?1e4*(st[i].m[m]||0)/wm[m]:null)})),{r:140}))+
+ `<section class="k s4"><h3>Gezählte Nennungen</h3><p class="hin">Alle Schreibweisen zusammen</p><table><thead><tr><th>Begriff</th><th class="z">Nennungen</th><th class="z">Beiträge</th></tr></thead><tbody>${l.map((t,i)=>`<tr><td><span class="punkt" style="background:${HUE[i]}"></span>${esc(t)}${gruppeVon(t).length>1?`<br><span style="color:var(--leise);font-size:12px">mit ${esc(gruppeVon(t).filter(x=>x.toLowerCase()!=t.toLowerCase()).join(", "))}</span>`:""}</td><td class="z">${f0(st[i].n)}</td><td class="z">${f0(st[i].b)}</td></tr>`).join("")}</tbody></table>${quelle()}</section>`+
+ karte(8,"Wer die Begriffe am dichtesten benutzt","Nennungen je 10.000 Wörter der Gruppe, damit große und kleine Fraktionen vergleichbar sind",`<div class="roll"><table><thead><tr><th></th>${l.map((t,i)=>`<th><span class="punkt" style="background:${HUE[i]}"></span>${esc(t)}</th>`).join("")}</tr></thead><tbody>${gr.map(g=>`<tr><td class="nw">${punkt(g)}${G(g)}</td>${l.map((t,i)=>{const v=rate(i,g),mx=Math.max(...gr.map(x=>rate(i,x)),1e-9);return `<td data-tip="${esc(`${G(g)}, ${t}\n${f0(st[i].g[g]||0)} Nennungen`)}"><span style="display:grid;grid-template-columns:1fr 36px;gap:8px;align-items:center;min-width:96px"><span class="bahn"><i style="width:${100*v/mx}%;background:${HUE[i]}"></i></span><span class="z">${f1(v)}</span></span></td>`}).join("")}</tr>`).join("")}</tbody></table></div>`)+
+ karte(4,`${esc(pers(top(pp,1)[0][0])[0])} nennt sie am häufigsten`,"Nennungen aller Begriffe zusammen",rang(top(pp,8).map(([p,v])=>({n:pers(p)[0],g:pg(p),v,t:f0(v),attr:`data-person="${p}"`})),{b:170}))+`</div>`;
+ return h+`<section class="k" style="margin-top:16px"><div class="zeile"><h3>${f0(Q.length)} Beiträge gefunden</h3>${Q.length?`<button class="neben" data-los="csvsuche">Trefferliste als CSV</button>`:""}</div><div id="liste">${trefferliste()}</div></section><p class="fuss">„Wortanfang“ findet mit Rente auch Rentenpaket, aber nicht Kapitalrente. „Auch mitten im Wort“ findet beides, liefert bei kurzen Begriffen aber Fehltreffer (Referentenentwurf). Abkürzungen wie KI oder EU gelten immer als ganzes Wort. Synonyme stehen in einstellungen/synonyme.toml.</p>`}];
+function markiere(t,mu){const st=[];for(const m of mu)for(const x of t.matchAll(m))st.push([x.index,x.index+x[0].length]);
+ st.sort((a,b)=>a[0]-b[0]);let o="",p=0;for(const[a,b]of st){if(a<p)continue;o+=esc(t.slice(p,a))+"<mark>"+esc(t.slice(a,b))+"</mark>";p=b}return o+esc(t.slice(p))}
+function schnipsel(t,mu){if(!mu.length)return anriss(t,240);let i=1e9;for(const m of mu){const x=t.search(m);if(x>=0)i=Math.min(i,x)}if(i==1e9)i=0;
+ let a=Math.max(0,i-110);if(a)a=t.indexOf(" ",a)+1;return(a?"… ":"")+markiere(t.slice(a,i+170).replace(/\n/g," ").replace(/\s\S*$/,""),mu)+" …"}
+const kiMuster=()=>[/(?<!\p{L})KI(?!\p{L})/gu,/künstliche[nrsm]? Intelligenz|chatbot|deepfake|sprachmodell|ChatGPT/giu];
+const aktMuster=()=>begriffe(S.such).flatMap(muster);
+function zeile(b,text,n){const s=D.sitzungen[b[0]];return `<button class="treffer" data-rede="${b.i}"><span class="m">${punkt(b.g)}<b>${esc(pers(b[2])[0])}</b>${G(pers(b[2])[1])} · ${dat(s[1])} · ${esc(kurz(s[5][b[1]],80))}${n?` · ${n} ${n==1?"Nennung":"Nennungen"}`:""}</span>${text}</button>`}
+function trefferliste(){const mu=aktMuster();return Q.slice(0,S.zeig).map(([b,n])=>zeile(b,schnipsel(b[8],mu),n)).join("")+(Q.length>S.zeig?`<p><button class="neben" data-los="mehr">Weitere 30 anzeigen</button></p>`:"")}
+
+A.zurufe=["Zwischenrufe",()=>{
+ const ty=S.matrix,zu=gruppen(),M={},w={};for(const b of B)w[b.g]=(w[b.g]||0)+b[6];const ruf=new Map,ziel=new Map,wp=new Map;for(const b of B)plus(wp,b[2],b[6]);let fremd=0;const vonG={};
+ for(const r of D.R){const b=D.b[r[0]];if(r[1]==ty)M[r[2]+"_"+b.g]=(M[r[2]+"_"+b.g]||0)+1;if(r[1]==1&&r[2]!=b.g){fremd++;vonG[r[2]]=(vonG[r[2]]||0)+1;if(r[3]>=0)plus(ruf,r[3]);plus(ziel,b[2])}}
+ const wert=(a,b)=>{const n=M[a+"_"+b]||0;return S.rel?1e4*n/(w[b]||1):n},zz=FR.flatMap(a=>zu.filter(b=>b!=a).map(b=>[a,b,wert(a,b)])),hoch=groesste(zz,x=>x[2]),mx=Math.max(...FR.flatMap(a=>zu.map(b=>wert(a,b))),1e-9);
+ const zq=new Map;for(const[p,n]of ziel)if(wp.get(p)>8000)zq.set(p,1e4*n/wp.get(p));const laut=groesste(FR,g=>vonG[g]||0),r1=top(ruf,12),r2=top(zq,12),tn=["applaudiert","ruft","lacht","zeigt Heiterkeit","widerspricht"];
+ return kopf(`${f0(100*vonG[laut]/fremd)} % aller Zurufe an andere kommen von ${WEM[laut]}`,"Der Stenografische Dienst hält fest, wer klatscht, lacht oder dazwischenruft. Gezählt sind Reaktionen, die einer Fraktion zugeordnet sind.")+
+ `<div class="raster"><section class="k s12"><div class="zeile"><h3>${D.typen[ty]=="Zuruf"?"Zurufe":D.typen[ty]}: am häufigsten von ${WEM[hoch[0]]} bei Reden ${hoch[1]==2?"der Grünen":WEM[hoch[1]]}</h3><label style="color:var(--zweit);font-size:13px"><input type="checkbox" id="rel" ${S.rel?"checked":""}> je 10.000 Wörter der sprechenden Seite</label></div>${knoepfe(D.typen.map((t,i)=>[i,t=="Zuruf"?"Zurufe":t]),ty,"matrix")}
+ <div class="roll"><table class="waerme gross" style="max-width:860px"><thead><tr><th style="text-align:left">Reaktion von ↓ bei Reden von →</th>${zu.map(g=>`<th>${punkt(g)}${G(g)}</th>`).join("")}</tr></thead><tbody>${FR.map(a=>`<tr><th>${punkt(a)}${G(a)}</th>${zu.map(b=>{const v=wert(a,b);return zelle(v,mx,S.rel?f1(v):f0(v),`${G(a)} bei Reden von ${G(b)}\n${D.typen[ty]}: ${f0(M[a+"_"+b]||0)}`)}).join("")}</tr>`).join("")}</tbody></table></div>${quelle("Beifall einzelner Abgeordneter zählt so viel wie der einer ganzen Fraktion.")}</section>`+
+ (r1.length?karte(6,`${esc(pers(r1[0][0])[0])} ruft am häufigsten dazwischen`,"Namentlich protokollierte Zurufe an andere Gruppen. Ein Klick zeigt sie im Wortlaut",rang(r1.map(([p,v])=>({n:pers(p)[0],g:pg(p),v,t:f0(v),attr:`data-ruf="${p}"`})),{b:210})):"")+
+ (r2.length?karte(6,`${esc(pers(r2[0][0])[0])} wird am häufigsten unterbrochen`,"Zurufe anderer Gruppen je 10.000 Wörter, nur Personen mit mehr als 8.000 Wörtern",rang(r2.map(([p,v])=>({n:pers(p)[0],g:pg(p),v,t:f0(v),attr:`data-person="${p}"`})),{b:210})):"")+
+ `<section class="k s12"><h3>Zurufe durchsuchen</h3><form class="suche" id="zf" style="margin:12px 0"><input type="text" id="zq" placeholder="zum Beispiel: Unsinn" aria-label="Zuruf suchen"><button class="haupt">Suchen</button></form><div id="zliste"></div></section></div>`}];
+function zurufliste(l){return `<p class="hin">${f0(l.length)} Zurufe${l.length>80?", angezeigt werden die neuesten 80":""}</p>`+l.slice(-80).reverse().map(r=>{const b=D.b[r[0]];return `<button class="treffer" data-rede="${r[0]}"><span class="m">${punkt(r[2])}<b>${esc(r[3]>=0?pers(r[3])[0]:G(r[2]))}</b>bei ${esc(pers(b[2])[0])} (${G(pers(b[2])[1])}) · ${dat(D.sitzungen[b[0]][1])}</span>${esc(r[4])}</button>`}).join("")}
+
+A.personen=["Personen",()=>{const P=personenwerte(),viel=groesste(P,x=>x.z[3]);return kopf(`${esc(viel.z[0])} spricht am meisten von ${f0(P.length)} Personen`,`${f0(viel.z[3])} Wörter in ${f0(viel.z[2])} Beiträgen. Ein Klick auf eine Spalte sortiert, ein Klick auf den Namen öffnet das Profil.`)+
+ `<div class="suche"><input type="text" id="pf" placeholder="Name" value="${esc(S.pf)}" aria-label="Name suchen"><select id="pg" aria-label="Gruppe"><option value="">Alle Gruppen</option>${[...FR,5,6,7].map(g=>`<option value="${g}" ${S.pg===String(g)?"selected":""}>${G(g)}</option>`).join("")}</select><button class="neben" style="height:44px" data-los="csvpers">Als CSV speichern</button></div><div class="k roll" style="margin-top:16px" id="ptab">${ptabelle(P)}</div>`}];
+const PS=["Name","Gruppe","Beiträge","Wörter","Zurufe abgegeben","Zurufe erhalten","Häufigstes Thema"];
+function personenwerte(){const m=new Map;for(const b of B){let p=m.get(b[2]);if(!p)m.set(b[2],p={p:b[2],n:0,w:0,ab:0,er:0,t:{}});p.n++;p.w+=b[6];for(const t of b[7])p.t[t]=(p.t[t]||0)+b[6]}
+ for(const r of D.R)if(r[1]==1){const b=D.b[r[0]];if(b.g!=r[2]){m.get(b[2]).er++;if(m.has(r[3]))m.get(r[3]).ab++}}
+ return PW=[...m.values()].map(p=>{const t=Object.entries(p.t).sort((a,b)=>b[1]-a[1])[0];return{p:p.p,z:[pers(p.p)[0],G(pers(p.p)[1]),p.n,p.w,p.ab,p.er,t?D.themen[t[0]]:""]}})}
+const nach=n=>n.split(" ").pop();
+function pgefiltert(P){const[s,r]=S.sort,q=S.pf.toLowerCase();return P.filter(x=>x.z[0].toLowerCase().includes(q)&&(S.pg===""||x.z[1]==G(S.pg))).sort((a,b)=>{const x=a.z[s],y=b.z[s];return r*(typeof x=="number"?x-y:s==0?nach(x).localeCompare(nach(y),"de"):x.localeCompare(y,"de"))})}
+function ptabelle(P){const l=pgefiltert(P);return `<table><thead><tr>${PS.map((n,i)=>`<th class="${i>1&&i<6?"z":""}" aria-sort="${S.sort[0]==i?(S.sort[1]>0?"ascending":"descending"):"none"}"><button data-sort="${i}">${n}${S.sort[0]==i?(S.sort[1]>0?" ↑":" ↓"):""}</button></th>`).join("")}</tr></thead><tbody>${l.slice(0,300).map(x=>`<tr><td><button class="wort" data-person="${x.p}">${esc(x.z[0])}</button></td><td class="nw">${punkt(pers(x.p)[1])}${x.z[1]}</td>${x.z.slice(2,6).map(v=>`<td class="z">${f0(v)}</td>`).join("")}<td>${esc(x.z[6])}</td></tr>`).join("")}</tbody></table>${quelle(`${f0(l.length)} Personen${l.length>300?", angezeigt werden die ersten 300":""}. Regierungsmitglieder stehen unter „Regierung“ und zusätzlich bei ihrer Fraktion, wenn sie auch als Abgeordnete gesprochen haben.`)}`}
+
+A.sitzungen=["Sitzungen",()=>{const w={},z={};for(const b of B)w[b[0]]=(w[b[0]]||0)+b[6];for(const r of D.R)if(r[1]==1){const s=D.b[r[0]][0];z[s]=(z[s]||0)+1}const l=groesste(N,s=>s[4]);
+ return kopf(`Die längste Sitzung dauerte ${f1(l[4]/60)} Stunden`,`Das war die ${l[0]}. Sitzung am ${dat(l[1])}. Im Schnitt tagt das Plenum ${f1(summe(N,s=>s[4])/60/N.length)} Stunden. Aufklappen zeigt die Tagesordnung.`)+`<div style="margin-top:24px">${[...N].reverse().map(s=>{const i=D.sitzungen.indexOf(s);return `<details class="sitz"><summary><span style="font-weight:500">${s[0]}. Sitzung</span>, ${dat(s[1])}, ${s[2]} bis ${s[3]} Uhr <span style="color:var(--leise)">· ${f1(s[4]/60)} Stunden, ${f0(w[i]||0)} Wörter, ${f0(z[i]||0)} Zurufe</span></summary><table style="margin-top:8px"><tbody>${s[5].map((t,k)=>`<tr><td class="nw" style="vertical-align:top;color:var(--leise)">${esc(t[0])}</td><td><button class="wort" style="white-space:normal" data-top="${i}_${k}">${esc(kurz(t,220))}</button></td></tr>`).join("")}</tbody></table></details>`}).join("")}</div>`}];
+
+A.methode=["Methode",()=>{const r=summe(D.kontrolle,x=>x[1]),g=summe(D.kontrolle,x=>x[2]),ohne=D.b.filter(b=>!b[7].length).length,H=D.hand,fertig=H&&H.geprueft>0;
+ return kopf("So entstehen die Zahlen, und hier sind ihre Grenzen",`Vollerhebung der ${D.sitzungen.length} Plenarprotokolle des Jahres 2026. Aussagen über andere Jahre lassen sich daraus nicht ableiten.`)+`<div class="raster"><section class="k s7 prosa"><h3>Was gezählt wird</h3><ul>
+ <li><b>Quelle:</b> die amtlichen XML-Protokolle der ${D.sitzungen[0][0]}. bis ${D.sitzungen[D.sitzungen.length-1][0]}. Sitzung der 21. Wahlperiode.</li>
+ <li><b>Beitrag:</b> alles, was eine Person innerhalb einer protokollierten Rede sagt. Zwischenfragen sind eigene Beiträge. Worte der Sitzungsleitung fehlen.</li>
+ <li><b>Reden zu Protokoll</b> (${D.b.filter(b=>b[4]&2).length} Beiträge) zählen bei Themen und Suche mit, nicht bei den Redeanteilen.</li>
+ <li><b>Regierung:</b> wahlweise eigene Gruppe oder bei der Partei. Die Partei stammt aus den Abstimmungslisten. Bei acht Mitgliedern ohne Bundestagsmandat ist sie von Hand eingetragen, Parteilose zählen zu der Seite, die sie benannt hat.</li>
+ <li><b>Themen:</b> Zuordnung über Begriffslisten. Ein Thema zählt ab sechs Treffern je 1.000 Wörter, höchstens drei je Beitrag. ${f0(ohne)} von ${f0(D.b.length)} Beiträgen bleiben ohne Thema, meist kurze Wortwechsel.</li>
+ <li><b>KI-Zusammenhänge:</b> Begriffslisten, angewandt auf ${f0(D.ki.length)} Passagen. Eine Passage umfasst den Satz mit KI-Bezug und je einen Satz davor und danach.</li>
+ <li><b>Typische Wörter:</b> Log-Odds mit Dirichlet-Prior nach Monroe, Colaresi und Quinn (2008). Namen und Füllwörter sind entfernt.</li>
+ <li><b>Abstimmungen:</b> alle ${D.abst.length} namentlichen Abstimmungen, ausgezählt aus den Namenslisten und mit dem amtlichen Ergebnis abgeglichen. Titel, Antragsteller und Thema sind von Hand ergänzt.</li></ul>
+ <h3>Was die Zahlen nicht sagen</h3><ul><li>Redezeit wird nach Fraktionsgröße verteilt. Viel zu reden ist keine Leistung, sondern Vereinbarung.</li><li>Ein häufiges Wort verrät nicht, ob jemand dafür oder dagegen ist.</li><li>Zwei Fraktionen können aus gegensätzlichen Gründen gleich abstimmen.</li><li>Die Überschriften entstehen automatisch aus den Zahlen. Sie nennen den größten Wert, nicht den wichtigsten Grund.</li></ul></section>
+ <div class="s5" style="display:grid;gap:16px;align-content:start">${karte(0,`Bei ${f0(100*r/g)} % der Haushaltsreden passt das erkannte Thema`,`Der Einzelplan gibt das Thema vor. ${r} von ${g} Reden mit passendem Thema`,balken(D.kontrolle.map(([n,a,b])=>({n,v:a/b,t:`${a}/${b}`,farbe:AK})),{b:200,max:1}))}
+ ${fertig?karte(0,`Handprüfung: ${H.passend} von ${H.geprueft} Beiträgen passen`,"Genauigkeit: Anteil richtiger unter den vergebenen Themen. Abdeckung: Anteil gefundener unter den von Hand vergebenen",`<table><thead><tr><th>Thema</th><th class="z">Genauigkeit</th><th class="z">Abdeckung</th><th class="z">Fälle</th></tr></thead><tbody>${H.themen.filter(t=>t[1]+t[2]+t[3]).map(([n,a,b,c])=>`<tr><td>${esc(n)}</td><td class="z">${a+b?f0(100*a/(a+b))+" %":"k. A."}</td><td class="z">${a+c?f0(100*a/(a+c))+" %":"k. A."}</td><td class="z">${a+b+c}</td></tr>`).join("")}</tbody></table>`,"Bei wenigen Fällen je Thema sind die Quoten unsicher."):`<section class="k"><h3>Die Handprüfung steht noch aus</h3><p class="hin" style="margin-bottom:0">200 zufällig gezogene Beiträge liegen in pruefung/handpruefung.xlsx bereit. Sobald sie zugeordnet sind, stehen hier die Trefferquoten je Thema. Bis dahin sind die Themenanteile außerhalb der Haushaltsdebatten ungeprüft.</p></section>`}</div></div>`}];
+
+/* ---------- Dialoge ---------- */
+function dialog(titel,unter,inhalt){const d=$("#dlg");d.innerHTML=`<div class="dk"><div><h2>${titel}</h2><div style="color:var(--leise);font-size:13px">${unter}</div></div><button class="neben" data-los="zu">Schließen</button></div><div class="di">${inhalt}</div>`;if(!d.open)d.showModal();d.scrollTop=0}
+function zeigeRede(i){const b=D.b[i],s=D.sitzungen[b[0]],p=pers(b[2]),mu=ansicht=="suche"?aktMuster():ansicht=="ki"?kiMuster():[];let h="",k=0;
+ const kom=n=>{while(k<b[9].length&&b[9][k][0]<=n)h+=`<p class="kom">${esc(b[9][k++][1])}</p>`};b[8].split("\n").forEach((a,n)=>{kom(n);h+=`<p>${markiere(a,mu)}</p>`});kom(1e9);
+ const andere=D.b.filter(x=>x[3]==b[3]&&x!==b);
+ dialog(punkt(b.g)+esc(p[0]),`${p[2]?esc(p[2]):G(p[1])} · ${s[0]}. Sitzung, ${dat(s[1])}${b[5]?` · Protokollseite ${b[5]}`:""} · ${f0(b[6])} Wörter`,
+ `<p style="font-weight:500">${esc(kurz(s[5][b[1]],300))}</p><p>${b[7].map(t=>`<span class="thema">${esc(D.themen[t])}</span>`).join("")} <a href="https://dserver.bundestag.de/btp/21/21${String(s[0]).padStart(3,"0")}.pdf" target="_blank" rel="noopener">Amtliches PDF</a></p>${b[4]&1?"":`<p class="hin">Wortmeldung innerhalb der Rede einer anderen Person</p>`}<div class="rede">${h}</div>${andere.length?`<h3 style="margin-top:24px">Weitere Beiträge in dieser Rede</h3>${andere.map(x=>zeile(x,anriss(x[8],160))).join("")}`:""}`)}
+function zeigePerson(p){const name=pers(p)[0],E=B.filter(b=>b[2]==p),w=summe(E,b=>b[6]),t=new Map;for(const b of E)for(const x of b[7])plus(t,x,b[6]);let ab=0,er=0;for(const r of D.R)if(r[1]==1){if(r[3]==p&&D.b[r[0]].g!=r[2])ab++;if(D.b[r[0]][2]==p&&r[2]!=pers(p)[1])er++}
+ const W=V.map(a=>{let k=-1,g;lager(a).forEach((l,i)=>{const q=l.find(x=>pers(x)[0]==name);if(q!=null){k=i;g=pers(q)[1]}});return[a,k,g]}),da=W.filter(x=>x[1]>=0),geg=da.filter(([a,k,g])=>g<5&&haltung(a,g)!=k);
+ dialog(punkt(pg(p))+esc(name),esc(pers(p)[2]||G(pers(p)[1])),zahlen([[f0(E.length),"Beiträge"],[f0(w),"Wörter"],[f0(ab),"Zurufe abgegeben"],[f0(er),"Zurufe erhalten"]])+
+ (t.size?`<h3>Themen</h3><p class="hin">Anteil an den eigenen Wörtern</p>${rang(top(t,8).map(([i,v])=>({n:D.themen[i],v:v/w,t:pz(v/w)})),{b:230})}`:"")+
+ (da.length?`<h3 style="margin-top:24px">Namentliche Abstimmungen</h3><p class="hin">An ${da.length} von ${V.length} beteiligt${geg.length?`, ${geg.length} Mal anders als die Mehrheit der eigenen Fraktion`:", immer mit der Mehrheit der eigenen Fraktion"}</p>${geg.length?`<table><tbody>${geg.map(([a,k])=>`<tr><td class="nw" style="color:var(--leise)">${dat(D.sitzungen[a[0]][1])}</td><td>${esc(a[1])}</td><td>${POS[k]}</td></tr>`).join("")}</tbody></table>`:""}`:"")+
+ `<h3 style="margin-top:24px">Beiträge</h3>${[...E].reverse().slice(0,60).map(b=>zeile(b,anriss(b[8],170))).join("")}${E.length>60?`<p class="fuss">Angezeigt werden die neuesten 60.</p>`:""}`)}
+function zeigeTop(k){const[s,o]=k.split("_").map(Number),q=D.sitzungen[s],E=D.b.filter(b=>b[0]==s&&b[1]==o);dialog(esc(kurz(q[5][o],160)),`${esc(q[5][o][0])} · ${q[0]}. Sitzung, ${dat(q[1])} · ${E.length} Beiträge`,E.map(b=>zeile(b,anriss(b[8],190))).join("")||"<p>Keine Reden zu diesem Punkt</p>")}
+
+/* ---------- Steuerung ---------- */
+function male(oben=true){main.innerHTML=A[ansicht][1]();document.querySelectorAll("nav button").forEach(b=>b.dataset.nav==ansicht?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));if(oben)scrollTo(0,0)}
+function gehe(a){ansicht=a;try{history.replaceState(null,"","#"+a)}catch(e){}male()}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-nav],[data-thema],[data-gruppe],[data-matrix],[data-wort],[data-person],[data-rede],[data-top],[data-ruf],[data-sort],[data-los],[data-reg],[data-abst],[data-deut]");if(!el)return;const d=el.dataset;
+ if(d.nav)gehe(d.nav);else if(d.reg){S.reg=d.reg;if(S.sg=="5")S.sg="";if(S.kg=="5")S.kg="";filtern();male(false)}
+ else if(d.thema){S.thema=+d.thema;ansicht=="themen"?male(false):gehe("themen")}else if(d.gruppe){S.gruppe=+d.gruppe;ansicht=="fraktionen"?male(false):gehe("fraktionen")}
+ else if(d.matrix){S.matrix=+d.matrix;male(false)}else if(d.deut){S.deut=+d.deut;male(false);$("#deut").scrollIntoView({block:"center"})}
+ else if(d.abst){S.abst=+d.abst;const y=$("#ablist"),st=y?y.scrollTop:0;if(ansicht=="abstimmungen"){male(false);$("#ablist").scrollTop=st}else gehe("abstimmungen")}
+ else if(d.wort){S.such=d.wort;S.modus="ganz";S.sg=S.st="";gehe("suche")}else if(d.person)zeigePerson(+d.person);else if(d.rede)zeigeRede(+d.rede);else if(d.top)zeigeTop(d.top);
+ else if(d.ruf)dialog(esc(pers(d.ruf)[0]),"Zurufe im Wortlaut",zurufliste(D.R.filter(r=>r[1]==1&&r[3]==d.ruf&&r[4])));
+ else if(d.sort){const i=+d.sort;S.sort=[i,S.sort[0]==i?-S.sort[1]:(i>1&&i<6?-1:1)];$("#ptab").innerHTML=ptabelle(PW)}
+ else if(d.los=="zu")$("#dlg").close();else if(d.los=="mehr"){S.zeig+=30;$("#liste").innerHTML=trefferliste()}
+ else if(d.los=="themasuche"){S.such="";S.sg="";S.st=String(S.thema);gehe("suche")}
+ else if(d.los=="csvsuche")csv("suche",["Datum","Sitzung","Tagesordnungspunkt","Name","Gruppe","Seite","Nennungen","Text"],Q.map(([b,n])=>{const s=D.sitzungen[b[0]];return[dat(s[1]),s[0],s[5][b[1]].join(": "),pers(b[2])[0],G(pers(b[2])[1]),b[5],n,b[8]]}));
+ else if(d.los=="csvpers")csv("personen",PS,pgefiltert(PW).map(x=>x.z));
+ else if(d.los=="csvfrak")csv("fraktionen",["Gruppe","Reden","Personen","Wörter","Wörter je Rede","Zurufe abgegeben","Zurufe erhalten","Beifall von anderen"],gruppen().map(g=>{const k=kennzahlen(g);return[G(g),k.reden,k.personen,k.w,Math.round(k.mittel),k.raus,k.rein,k.bRein]}))});
+$("#dlg").addEventListener("click",e=>{if(e.target==$("#dlg"))$("#dlg").close()});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id=="sf")suchen();if(e.target.id=="zf"){const q=$("#zq").value.trim().toLowerCase();if(q)$("#zliste").innerHTML=zurufliste(D.R.filter(r=>r[1]==1&&r[4].toLowerCase().includes(q)))}});
+function suchen(){S.such=$("#sq").value;S.modus=$("#sw").value;S.syn=$("#sy").checked;S.sg=$("#sg").value;S.st=$("#st").value;male(false)}
+document.addEventListener("change",e=>{const i=e.target.id,v=e.target.value;if(i=="von"||i=="bis"){vonM=+$("#von").value;bisM=+$("#bis").value;if(vonM>bisM){if(i=="von")bisM=vonM;else vonM=bisM;$("#von").value=vonM;$("#bis").value=bisM}filtern();male(false)}
+ else if(["sw","sg","st","sy"].includes(i))suchen();else if(i=="rel"){S.rel=e.target.checked;male(false)}else if(i=="vf"){S.vf=v;male(false)}else if(i=="deut"){S.deut=+v;male(false)}else if(i=="kg"){S.kg=v;male(false)}else if(i=="pg"){S.pg=v;$("#ptab").innerHTML=ptabelle(PW)}});
+document.addEventListener("input",e=>{if(e.target.id=="pf"){S.pf=e.target.value;$("#ptab").innerHTML=ptabelle(PW)}});
+const tip=$("#tip");document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(!t){tip.style.display="none";return}tip.textContent=t.dataset.tip;tip.style.display="block";tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-10)+"px";tip.style.top=Math.min(e.clientY+16,innerHeight-tip.offsetHeight-10)+"px"});
+
+(async()=>{try{const el=$("#paket"),roh=atob(el.textContent.trim());el.remove();const u=new Uint8Array(roh.length);for(let i=0;i<roh.length;i++)u[i]=roh.charCodeAt(i);
+ D=JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+ D.b.forEach((b,i)=>{b.i=i;b.m=+D.sitzungen[b[0]][1].slice(5,7)});D.abst.forEach((a,i)=>a.i=i);S.thema=Math.max(0,D.themen.indexOf("Rente"));
+ const ms=[...new Set(D.b.map(b=>b.m))].sort((a,b)=>a-b),J=D.sitzungen[0][1].slice(0,4);vonM=ms[0];bisM=ms[ms.length-1];
+ for(const id of["von","bis"])$("#"+id).innerHTML=ms.map(m=>`<option value="${m}">${MON[m-1]} ${J}</option>`).join("");$("#von").value=vonM;$("#bis").value=bisM;
+ $("#nav").innerHTML=[["Auswerten",["ueberblick","themen","ki","fraktionen","abstimmungen"]],["Nachschlagen",["suche","zurufe","personen","sitzungen"]],["Hintergrund",["methode"]]].map(([t,l])=>`<div><h2>${t}</h2>${l.map(k=>`<button data-nav="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${A[k][0]}</button>`).join("")}</div>`).join("");
+ $("#stand").textContent=`Datenstand: ${D.sitzungen[D.sitzungen.length-1][0]}. Sitzung, ${dat(D.sitzungen[D.sitzungen.length-1][1])}`;$("#leiste").hidden=false;filtern();
+ const h=location.hash.slice(1);if(A[h])ansicht=h;male()
+}catch(f){console.error(f);main.innerHTML=`<p>Die Daten konnten nicht geladen werden. Bitte einen aktuellen Browser verwenden (Edge, Chrome oder Firefox). Meldung: ${esc(f.message)}</p>`}})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+# Themenblöcke. Hier frei ändern, danach "python build.py" neu starten.
+#
+# begriffe: Groß- und Kleinschreibung egal, der Begriff muss am Wortanfang stehen
+#           "asyl"    findet Asyl, Asylbewerber, Asylrecht
+#           "*rente"  findet den Begriff auch mitten im Wort (Mütterrente)
+#           "=KI"     findet nur genau dieses Wort in genau dieser Schreibweise
+#           "!steuerung"  schließt Wörter aus, die so anfangen
+
+[[thema]]
+name = "Migration und Asyl"
+begriffe = ["asyl", "migrat", "migrant", "geflüchtet", "flüchtling", "abschieb", "rückführ", "einwander", "zuwander", "einbürger", "ausreisepflicht", "aufenthaltsrecht", "aufenthaltstitel", "familiennachzug", "grenzkontroll", "zurückweisung", "integrationskurs", "staatsangehörigkeit", "=GEAS", "schleuser", "remigration"]
+
+[[thema]]
+name = "Innere Sicherheit"
+begriffe = ["*polizei", "polizist", "*kriminalität", "straftat", "straftäter", "terror", "verfassungsschutz", "extremis", "rechtsextrem", "linksextrem", "islamis", "messer", "*speicherung", "bundeskriminalamt", "=BKA", "sabotage", "spionage", "bevölkerungsschutz", "katastrophenschutz", "drohnenabwehr", "geldwäsche", "ermittlungsbehörd", "gewalttat"]
+
+[[thema]]
+name = "Verteidigung und Bundeswehr"
+begriffe = ["bundeswehr", "wehrdienst", "wehrpflicht", "soldat", "verteidigungs", "landesverteidigung", "bündnisverteidigung", "rüstung", "aufrüstung", "=NATO", "truppe", "streitkräft", "abschreckung", "waffensystem", "veteran", "reservist", "kriegstüchtig", "verteidigungsfähig", "luftwaffe", "marine", "eurofighter", "brigade"]
+
+[[thema]]
+name = "Ukraine und Russland"
+begriffe = ["ukrain", "russland", "russisch", "putin", "selenskyj", "kyjiw", "kiew", "moskau", "kreml", "taurus", "angriffskrieg", "waffenstillstand", "minsk"]
+
+[[thema]]
+name = "Außenpolitik und Entwicklung"
+begriffe = ["außenpolitik", "außenminister", "auswärtig", "israel", "gaza", "hamas", "iran", "palästin", "nahost", "nahen osten", "völkerrecht", "vereinten nationen", "vereinte nationen", "entwicklungszusammenarbeit", "entwicklungspolitik", "humanitär", "diplomat", "china", "taiwan", "syrien", "sudan", "trump", "menschenrecht", "globalen süden", "=UN", "libanon", "=UNIFIL"]
+
+[[thema]]
+name = "Haushalt, Steuern und Schulden"
+begriffe = ["haushalt", "!haushalte", "bundeshaushalt", "steuer", "!steuerung", "!steuert", "*steuer", "*schulden", "schulden", "schuldenbremse", "sondervermögen", "neuverschuld", "kreditaufnahme", "finanzplan", "zinslast", "zinsausgaben", "finanzminister", "kernhaushalt", "konsolidier", "subvention"]
+
+[[thema]]
+name = "Wirtschaft und Industrie"
+begriffe = ["wirtschaftspolitik", "wirtschaftswachstum", "wirtschaftsstandort", "industrie", "*industrie", "unternehmen", "mittelstand", "wettbewerbsfähig", "standort", "insolvenz", "arbeitsplätze", "wertschöpf", "export", "zölle", "zoll", "handelsabkommen", "handwerk", "bürokratieabbau", "rezession", "konjunktur", "investition", "start-up", "lieferkette", "rohstoff", "stahl", "vergabe", "mercosur"]
+
+[[thema]]
+name = "Energie"
+begriffe = ["energie", "strom", "stromnetz", "netzentgelt", "kernkraft", "kernenergie", "atomkraft", "kraftwerk", "*kraftwerk", "gaskraft", "erdgas", "windkraft", "windenergie", "photovoltaik", "solar", "wasserstoff", "=EEG", "wärmepumpe", "heizungsgesetz", "gebäudeenergie", "gasspeicher", "=LNG", "fernwärme", "wärmeplanung", "biogas"]
+
+[[thema]]
+name = "Klima und Umwelt"
+begriffe = ["klima", "erderwärm", "emission", "*emission", "=CO", "treibhausgas", "naturschutz", "umwelt", "artenvielfalt", "biodiversität", "artenschutz", "gewässer", "kreislaufwirtschaft", "hochwasser", "meeresschutz", "ökosystem", "moore", "recycling", "atommüll", "endlager", "=PFAS"]
+
+[[thema]]
+name = "Arbeit und Sozialstaat"
+begriffe = ["bürgergeld", "grundsicherung", "mindestlohn", "arbeitsmarkt", "arbeitslos", "jobcenter", "gewerkschaft", "tarif", "beschäftigte", "arbeitnehmer", "arbeitgeber", "arbeitszeit", "sozialstaat", "sozialleistung", "existenzminimum", "kurzarbeit", "achtstundentag", "acht-stunden", "minijob", "armut", "tariftreue", "betriebsrat", "=Lohn", "=Löhne", "=Löhnen", "lohnerhöh", "niedriglohn", "lohndumping", "teilhabe", "inklusion"]
+
+[[thema]]
+name = "Rente"
+begriffe = ["rente", "rentner", "mütterrente", "kapitalrente", "grundrente", "erwerbsminderungsrente", "witwenrente", "altersvorsorge", "rentenniveau", "rentenversicherung", "aktivrente", "frühstartrente", "altersarmut", "ruhestand", "renteneintritt", "betriebsrente"]
+
+[[thema]]
+name = "Gesundheit und Pflege"
+begriffe = ["gesundheit", "krankenhaus", "krankenhäuser", "krankenkass", "krankenversicher", "pflege", "!pflegen", "patient", "arzt", "ärzt", "*ärzt", "medizin", "arznei", "medikament", "apothek", "klinik", "therapie", "therapeut", "notfallversorg", "notfallreform", "prävention", "impf", "hebamme", "=Reha", "hospiz", "heilmittel", "organspende", "corona", "pandemie", "suchthilfe", "suchtkrank", "drogen"]
+
+[[thema]]
+name = "Wohnen und Bauen"
+begriffe = ["wohnung", "*wohnung", "wohnungsbau", "wohnraum", "miete", "mieter", "mietpreis", "mietrecht", "vermieter", "baugesetz", "baukosten", "bauturbo", "bau-turbo", "bauen", "wohngeld", "stadtentwicklung", "städtebau", "obdachlos", "eigenheim", "indexmiet", "baubranche", "bauland"]
+
+[[thema]]
+name = "Bildung und Forschung"
+begriffe = ["bildung", "schule", "*schule", "schüler", "lehrkräft", "lehrer", "studier", "studium", "hochschul", "universität", "forschung", "forscher", "wissenschaft", "bafög", "=BAföG", "ausbildung", "azubi", "startchancen", "digitalpakt", "raumfahrt", "hightech", "exzellenz", "unterricht"]
+
+[[thema]]
+name = "Familie, Jugend und Gleichstellung"
+begriffe = ["familie", "kinder", "*kinder", "eltern", "jugend", "kita", "elterngeld", "mutterschutz", "gleichstellung", "frauen", "gewalthilfe", "femizid", "häusliche gewalt", "häuslicher gewalt", "ehrenamt", "senior", "alleinerziehend", "ganztag", "queer", "schwangerschaftsabbr", "selbstbestimmungsgesetz", "gender", "kindergeld", "unterhaltsvorschuss"]
+
+[[thema]]
+name = "Künstliche Intelligenz"
+begriffe = ["=KI", "künstliche intelligenz", "künstlicher intelligenz", "künstlichen intelligenz", "algorithm", "chatbot", "sprachmodell", "deepfake", "maschinelles lernen", "=ChatGPT", "=OpenAI"]
+
+[[thema]]
+name = "Digitales"
+begriffe = ["digital", "*digitalisierung", "plattform", "social media", "soziale medien", "sozialen medien", "cyber", "software", "rechenzentr", "cloud", "daten", "datenschutz", "breitband", "glasfaser", "mobilfunk", "halbleiter", "tiktok", "staatsmodernisierung", "open source", "open-source", "=IT"]
+
+[[thema]]
+name = "Verkehr und Infrastruktur"
+begriffe = ["verkehr", "*verkehr", "bahn", "deutsche bahn", "schiene", "autobahn", "bundesstraße", "deutschlandticket", "brücke", "infrastruktur", "mobilität", "elektromobil", "e-auto", "radweg", "fahrrad", "flughafen", "flughäfen", "luftfahrt", "wasserstraße", "häfen", "führerschein", "lkw", "=Lkw", "straßenbau", "schwerlast", "=Zug", "=Züge", "=Zügen", "=ÖPNV", "verbrenner"]
+
+[[thema]]
+name = "Landwirtschaft und Ernährung"
+begriffe = ["landwirt", "bauern", "landwirtschaft", "agrar", "ernährung", "lebensmittel", "tierhaltung", "tierwohl", "tierschutz", "pflanzenschutz", "dünge", "wald", "wälder", "forst", "fischerei", "weidetier", "=Wolf", "=Wölfe", "wolfs", "!wolfsburg", "ernte", "höfe", "ländliche", "winzer", "weinbau", "schweine", "agrardiesel", "jagd"]
+
+[[thema]]
+name = "Demokratie, Recht und Medien"
+begriffe = ["demokrat", "grundgesetz", "rechtsstaat", "bundesverfassungsgericht", "verfassungsgericht", "meinungsfreiheit", "pressefreiheit", "rundfunk", "parteiverbot", "verbotsverfahren", "antisemit", "rassis", "justiz", "gericht", "!gerichtet", "strafrecht", "strafgesetz", "strafprozess", "wahlrecht", "zivilgesellschaft", "verbraucherschutz", "petition", "untersuchungsausschuss", "volksverhetz", "nationalsozial", "diskriminier"]
+
+[[thema]]
+name = "Europäische Union"
+begriffe = ["europäische union", "europäischen union", "europäische kommission", "europäischen kommission", "eu-kommission", "=EU", "europaparlament", "europäische parlament", "europäischen parlament", "europäische rat", "europäischen rat", "von der leyen", "mitgliedstaat", "binnenmarkt", "eu-erweiterung", "westbalkan", "=EZB", "brüssel", "beitrittskandidat", "schengen"]
